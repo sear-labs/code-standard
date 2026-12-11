@@ -1,0 +1,28 @@
+# Runs ci/check_standard.py on every pull request and every push to main.
+# Python standard library only: nothing to install, no secrets, no configuration.
+# What it enforces is in the README, "What the check enforces". The job is named
+# standard-check so that branch protection can require it by that name.
+
+name: Standard check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standard-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the core, its modules and templates
+        run: python ci/check_standard.py
