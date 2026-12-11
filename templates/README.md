@@ -33,6 +33,8 @@ not the substance: seven `tests/` folders holding one `.gitkeep` each, and no CI
 | `tests/test_smoke.py` | Licence-free smoke test for Archetype A. Set three constants, delete what does not apply. |
 | `.github/workflows/ci.yml` | Runs that suite on a clean machine on every push. No secrets, no configuration. |
 | `CITATION.cff` | Citation metadata, with the three things this organisation has got wrong called out inline. |
+| `pre-ship-checklist.md` | The checklist to run before a teaching notebook goes to students. Moved from the standard's Part 10. |
+| `teaching-code-prompt.md` | The prompt block to paste when asking an assistant to write or revise teaching code. Moved from the standard's Part 10. |
 
 Each file carries its guidance in its own comments, so it travels with the copy. Read them.
 
