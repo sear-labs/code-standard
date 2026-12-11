@@ -425,8 +425,8 @@ the rule wins unless overridden explicitly.
    what turns fourteen days into one week at most.
 
 7. **The README says how to run it.** Install, run, expected inputs, expected
-   outputs, what's deliberately committed. Written for a stranger, or for you in
-   eighteen months.
+   outputs, what's deliberately committed, and who did what (see *Every repository
+   says who did what*). Written for a stranger, or for you in eighteen months.
 
 8. **Commits are meaningful; releases are tagged.** Messages describe *why*. Tag
    anything cited externally or handed to students, so ongoing development never
@@ -440,6 +440,38 @@ the rule wins unless overridden explicitly.
 > assuming the pattern matched. A credential in history means rotating the
 > credential, not amending the commit. This is the one mistake in this document
 > that cannot be undone.
+
+### Every repository says who did what
+
+The README ends with a **Contributions** section.
+
+- Each person, then their CRediT roles (ANSI/NISO Z39.104). Where two or more people share a
+  role, give each one's degree: lead, equal or supporting. Elsewhere the degree is optional.
+- `AI tools: <tool or model>[, …] — <what each did>; directed and reviewed by <surname>[, …].`
+  Name every tool and every person. A version is the one used at the time, not kept current. An
+  AI tool holds no CRediT role and is never an author.
+- `Funding: <what the agreement allows to be named>`. Name only what the funder permits to be
+  public; where it permits nothing, leave the line out. Licence terms are in `LICENSE` (Part 5);
+  do not restate them.
+- In a public repository, or one that may become public, name a student only with that
+  student's agreement. Never give an ID number.
+- For a paper, the venue's own contribution statement governs, and the README does not
+  contradict it.
+- The section does not change `CITATION.cff` (Part 5).
+- A commit made with an AI tool keeps its `Co-Authored-By:` trailer. The trailer records that a
+  tool assisted: provenance, not authorship. GitHub's display of it as a co-author does not make
+  the tool one. Trailers miss AI-assisted code committed by hand, so the README line, not the
+  trailers, is the project's statement.
+
+CRediT's fourteen roles: Conceptualization; Methodology; Software; Validation; Formal analysis;
+Investigation; Resources; Data curation; Writing – original draft; Writing – review & editing;
+Visualization; Supervision; Project administration; Funding acquisition. For example:
+
+    ## Contributions
+    Surname1: Conceptualization (lead), Methodology (equal), Supervision, Funding acquisition.
+    Surname2: Software, Formal analysis, Methodology (equal), Writing – original draft.
+    AI tools: <assistant> — drafted test scaffolding and refactors; directed and reviewed by Surname2.
+    Funding: <as the agreement allows>.
 
 ### When the sort key and the readable label disagree, carry both
 
@@ -663,9 +695,9 @@ runs.
 
 **A is the safe default while a project is finding its shape — but only where the archetype's
 delta is additive.** E is A plus tracking, and tracking can be added in an afternoon; a project
-that starts in A and grows into E has lost nothing. **F is not additive.** Its sidecar metadata
-is a capture-time requirement, and a project that collects for a semester without it has lost
-the calibration, the operator and the conditions permanently — there is no later pass that
+that starts in A and grows into E has lost nothing. **F is not additive.** Its sidecar, the run-log
+entry, is a capture-time requirement, and a project that collects for a semester without it has
+lost the sample, the settings, the operator and the conditions permanently — there is no later pass that
 recovers them. **Start in F where anything is being measured; start in A everywhere else.**
 
 The same test applies to any archetype added later: ask whether its delta can be added later.
@@ -702,8 +734,13 @@ belong in git. Record every seed, and document the tolerance rather than
 pretending GPU bit-exactness.
 
 **F — Acquisition.** Raw immutability is critical, not merely good practice — you
-cannot re-collect a run. Sidecar metadata per raw file: instrument, operator,
-calibration, conditions, software version. `run_all.py` doesn't apply to the capture itself; the
+cannot re-collect a run. **Each raw file has a sidecar, written at capture, that is its run-log
+entry:** date, operator, sample, instrument, calibration, conditions, software version, and
+anything unusual. The sidecars are the run log; there is no second form. A raw file enters
+`data/raw/` only with its sidecar. The ingest refuses a file that has none, and a test shows it
+refusing one (Part 6). A sidecar is never edited. A correction is a new dated sidecar beside it,
+naming what it corrects; the freeze test below already allows this, since new entries append.
+`run_all.py` doesn't apply to the capture itself; the
 *analysis* is archetype A reading acquisition output as raw. Whether that is a second repository
 or a second half of this one is decided by *Split when someone consumes one half without the
 other*, below — most often it is one repository with a freeze test on `data/raw/`.
@@ -755,14 +792,16 @@ SemVer, a `CHANGELOG.md`, a public API that does not break. C's *drop the data t
 applies to a **standalone** library; inside A + C the tiers stay, because the analysis still
 needs them. The only new file is the changelog.
 
-**A + F adds sidecar metadata and a test, inside a directory A already has.** F's raw is
+**A + F adds a sidecar per raw file and two tests, inside a directory A already has.** F's raw is
 `data/raw/` held to a stricter standard, not a parallel tree:
 
     data/raw/2026-09-08-run045/reading.csv
-    data/raw/2026-09-08-run045/reading.meta.yaml   instrument, operator, calibration,
-                                                   conditions, software version
+    data/raw/2026-09-08-run045/reading.meta.yaml   the run-log entry: date, operator, sample,
+                                                   instrument, calibration, conditions,
+                                                   software version, anything unusual
     data/raw/MANIFEST.sha256                       committed
     tests/test_raw_frozen.py                       recomputes it - and must be watched to fail
+    tests/test_ingest_refuses.py                   a raw file with no sidecar is refused - watched to fail
 
 **Two `src/` trees or two `data/` trees is the diagnostic.** If composing produced either, the
 repository holds two projects rather than one project with two archetypes, and that is the case
@@ -1133,6 +1172,9 @@ a safeguard.
     undated  <topic>.md                   living. Overwritten in place, because a stale
                                           current-state doc misleads, while a stale dated
                                           one is merely history.
+    log      DECISIONS.md, in a repo      one file that grows. Every line is dated and is
+                                          never rewritten; a correction is a new line. It
+                                          carries no Verified line.
 
 The presence or absence of a date **is** the update rule. Nothing enforces it, nothing can
 fail to run, and it behaves identically on a phone. Archive a superseded summary by writing
@@ -1385,6 +1427,26 @@ is. A student journals in the project's *Lab Journal* Google Doc on the lab Driv
 name. Chats had copied it from a "the journal moves into the repo" proposal that sat in four
 governing documents and was never approved. In a shared repository a student can reasonably read
 `PROJECT_JOURNAL.md` as the place they are meant to write.
+
+**A project's design decisions are recorded in the repository, in `DECISIONS.md` at its root.**
+One line per decision: `YYYY-MM-DD — <decision> — <why, one clause> — <who decided>`. A design
+decision is one a later reader might reverse without knowing it was made: a model formulation, a
+data source, a scope cut, a threshold. The why is the part no other record keeps: the code shows
+what was done, and the paper what was found.
+
+- When a person makes a design decision in a chat, the chat adds the line before it ends. A
+  transcript lives on one machine and is not a record.
+- Lines are never rewritten. A reversal or correction is a new line citing the date of the line
+  it changes.
+- One log per project. Where a project has a repository, this is its log, and its `00-ADMIN/`
+  README points here instead of keeping a second. A folder with no repository keeps its log in
+  `00-ADMIN/` (Part 2b).
+- Write it as if the repository were public, because it may become so. Record decisions about
+  the work, never observations about a student (Part 0), and nothing an agreement keeps private.
+  Name people by surname (Part 1); name a student only with that student's agreement, and never
+  give an ID number.
+- `CLAUDE_LOG.md` records what a chat did; `DECISIONS.md` records what a person decided. A
+  decision gets its line here even when the log mentions it.
 
 ### Git: when, and when not
 
