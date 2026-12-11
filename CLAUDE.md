@@ -2,32 +2,26 @@
 
 *Portable. Nothing below is specific to one course, language, library or project.*
 
-**How to use this:**
-- Drop it in a repo root as `CLAUDE.md` — Claude Code reads it automatically every session.
-- Or put it at `~/.claude/CLAUDE.md` to apply to every repo on the machine.
-- Or paste it into a Claude Project's custom instructions for non-code chats about the work.
-
-When starting a new repo: *"Scaffold this as a [archetype] per CLAUDE.md."*
-When starting a teaching notebook: *"Teaching-code style per CLAUDE.md Part 3."*
+**How to use this:** point at it; never copy it. A project's `CLAUDE.md` names this repository and
+adds only its own Part 11 (see Part 0, *How this document reaches a project: it is pointed at,
+never copied*).
 
 ---
 
-
 ## What each Part is for
 
-Two standards live here and they are used differently. This is the map; the index above is
-the address list.
+Two standards live here and they are used differently. This is the map.
 
     ASKING "WHAT DO I ACTUALLY DO?"        start here
       Part 2b   a folder that is not a repo - how to shape it
       Part 2c   starting a project, and retiring one, and what each step creates
-      Part 10   two checklists, written to be copied
+      Part 10   pointers to templates/: files and checklists written to be copied
 
     ASKING "IS THIS ALLOWED / IS THIS RIGHT?"
       Part 1    the invariant core - eight rules that apply to everything, plus naming
       Part 4    THE BOUNDARY - where the engineering and teaching halves contradict, and
                 which one wins. If you read one section, read this one.
-      Part 8    anti-patterns, stated as things not to do
+      Part 8    retired - each anti-pattern now sits with the rule it breaks
 
     ASKING "HOW DO I BUILD THIS PARTICULAR THING?"
       Part 2    archetypes - the shapes a repo takes. Reference, not a walkthrough.
@@ -93,13 +87,16 @@ to model exactly what it warns against.
 
 **A clone can be clean and still wrong.** A working copy sitting on a feature branch reads exactly
 like this document — same filename, same path, no warning — while serving text nobody has approved.
-Observed 2026-09-05: the maintainer's own working copy sat on a branch at 1,492 lines against
-`main`'s 1,417, with a clean tree, presenting **75 lines of unadopted text as adopted.**
+Observed 2026-09-05: a clean tree presenting **75 lines of unadopted text as adopted.**
 
 So the branch is part of the address, and this is the same defect as `owner/repo` reading as a whole
 URL when it is two-thirds of one:
 
     owner / repo / branch / path
+
+`github/<owner>/<repo>/blob/<branch>/<path>` is **four** values. `owner/repo` reads as the whole
+address and is two-thirds of one, which is why the branch stayed invisible in 45 files that were
+otherwise correct. Same shape as the half-placeholder, one segment further right.
 
 **Check the branch before you quote a clone**, and pull after. A convenience is only a convenience
 while it matches; the moment it does not, it is an authority that disagrees with the authority.
@@ -122,6 +119,11 @@ problem that copying creates.
 That rule is the load-bearing one. Every rule that went missing in two days went missing inside a
 document that *summarised* this one instead of naming it, and **a partial restatement is worse than
 no restatement, because it reads as complete and stops the search.**
+
+**A shared document duplicated anywhere — a zip, a deck, a PDF, or another repo.** Every
+copy drifts, and a copy inside a container cannot even be diffed, gitignored or checked by
+CI, so it does not merely go stale: nothing can tell you that it has. **Ship a pointer to
+the source.**
 
 ### Merge policy across the organization
 
@@ -149,7 +151,8 @@ they do not merge.
 
 **If it consolidates observations about student work it is education-record adjacent**, not merely
 internal. Keep it private, keep names and rosters out of it, and let that decide visibility before
-convenience does.
+convenience does. Consolidated observations about students are education-record adjacent even when
+no name appears.
 
 #### The published-paper case is looser than it looks, deliberately
 
@@ -170,17 +173,8 @@ the credit evaporates.**
 read-only and is reversible. It says *this work is complete* rather than *this branch is defended*,
 and it belongs after the errata window rather than instead of one.
 
-**In the paper, the VERSION DOI. In `CITATION.cff`, the concept DOI.** They are different
-requests and the difference only appears later. `CITATION.cff` answers *how do I cite this
-software* - which should follow corrections, so the concept DOI is right and never needs
-touching. A data-availability statement answers *what produced these numbers* - which must not
-follow corrections, because the paper's numbers came from one version and a corrected repo
-produces others.
-
-Since this repo stays unlocked precisely so errata can land, that drift is not hypothetical:
-it is the intended behaviour of the policy. A paper naming the concept DOI resolves, forever,
-to code that no longer matches it - and it resolves successfully, which is why nothing reports
-it.
+Which DOI goes in the paper and which in `CITATION.cff`: see Part 5, *The DOI does not need
+remembering*.
 
 #### Contributions from outside the organisation are safe by construction
 
@@ -197,7 +191,7 @@ all, which is a separate decision with separate reasons.
 either direction. Approving a Zenodo release is not approval to make the repo public at that
 moment; they are separate steps. If the release route needs the repo public, that is the moment to
 ask, not a reason to skip asking. (A session made a repo public early on 2026-10-01 after the
-release was approved. No harm was done, but Jones wanted a say first.)
+release was approved.)
 
 #### Which is what actually decides the teaching library: split it
 
@@ -234,36 +228,9 @@ Private repositories cannot be branch-protected without a paid plan. That affect
 which is also the case that least needs gating — the people writing it own it. **Do not make a repo
 public to gain protection it does not need.**
 
-
 ### Setting up a new machine
 
-Two things, once per machine. Nothing is copied and nothing is cloned unless you want the speed.
-
-**1. Make `git init` agree with everything else:**
-
-    git config --global init.defaultBranch main
-
-**2. Put the pointer in that machine's `~/.claude/CLAUDE.md`** — the file that loads in every
-session in every folder, and so the only thing guaranteed to be read:
-
-    # THE RULES ARE NOT IN THIS FILE
-    # This file holds facts about THIS MACHINE. It holds no portable rules, deliberately.
-    #
-    # Every rule lives in one document:
-    #     https://github.com/sear-labs/code-standard   canonical, public - no clone, no auth
-    #
-    # Read it first and last. Do not restate it here or anywhere else.
-
-**Optionally** clone it for speed or offline use — a clone is a convenience, never the address:
-
-    git clone https://github.com/sear-labs/code-standard.git
-
-That machine's `~/.claude/CLAUDE.md` then holds **only facts about that machine**: interpreter
-paths, tool versions, which credentials are set, connector state. None of that is portable, so none
-of it belongs here — and no rule belongs there.
-
-**Nothing else is brought down.** The repository is read, not distributed. If a machine has the URL
-it has the standard.
+Both steps, as a prompt to paste, are in [`NEW-MACHINE.md`](NEW-MACHINE.md).
 
 ### Governance: how this document changes
 
@@ -277,13 +244,6 @@ describe one project. None of them is authority, and none may override this file
     a PORTABLE RULE              petition this document. Never write it elsewhere, and
                                  never write it twice.
     HISTORY and REASONING        a dated note
-
-> **This table lived for three days inside a subordinate document that pointed here for it.**
-> A notebook retired its own rules on 2026-09-04 with a redirect line reading "where things go
-> -> Standard, Part 0". It never arrived, and Part 0 stated the roles above without the routing
-> below them - so the only written copy of the routing rule sat in the one document that says
-> it is not the authority. Found 2026-09-07, which is the failure this Part exists to prevent,
-> one level up.
 
 **Candidate rules wait in one queue, and every entry leaves it.** An inference that is not yet
 a rule - something one session concluded that another should know, before anyone can say
@@ -303,13 +263,11 @@ copy of the standard.**
 
 > **The address is the repository, never a folder.** This instruction named a local path until
 > 2026-09-06, by which time that folder had moved and the route to amending this document pointed
-> at nothing. A path is true of one machine — the rule two sections above says exactly that, and
-> this paragraph was its counter-example.
+> at nothing.
 
 **The floor is two.** Petition once the same thing has been hit by two independent sessions, or
 twice by one. Below that it is friction, not a pattern, and a standard that grows on first friction
-grows by accretion. *(Set at two on 2026-09-04, to be revisited at three once the current rules
-have settled.)*
+grows by accretion. *(Set at two on 2026-09-04.)*
 
 **The floor governs new rules, not corrections.** Two sightings are the bar for *adding* something.
 A document that contradicts itself, or states a rule incompletely, is a **defect** — fix it on one
@@ -399,11 +357,10 @@ the rule wins unless overridden explicitly.
    than the test count — it catches "works on my laptop."
 
    **`templates/` in this repository carries both, ready to copy** — a smoke test that needs no
-   solver and a workflow that needs no configuration. This rule was, until 2026-09-15, described
-   here and shipped nowhere, and the result was measurable: seven repositories migrated in one
-   morning, each with a `tests/` directory holding a single `.gitkeep` and no CI. **An empty
-   `tests/` fails silently and reads as passing**, which is worse than no directory at all. If
-   tests are genuinely deferred, ship one that skips with a reason.
+   solver and a workflow that needs no configuration. Before it shipped, seven repositories migrated
+   in one morning, each with a `tests/` directory holding a single `.gitkeep` and no CI. **An empty
+   `tests/` fails silently and reads as passing**, which is worse than no directory at all. If tests
+   are genuinely deferred, ship one that skips with a reason.
 
    **A push is finished when its CI run has been read, not when `git push` returns.** Read the
    run for the commit you pushed (`gh run watch <id> --exit-status`) and report what it said.
@@ -412,13 +369,10 @@ the rule wins unless overridden explicitly.
    the old failure. Branch protection, which would enforce this, is not available on private
    repositories in a free organisation, so nothing on GitHub's side refuses the merge.
 
-   **A check that is always red stops being read.** Measured 2026-09-24: one repository's `main`
-   had failed on every run for fourteen days, and two merges landed on it unnoticed. Every table
-   matched; six figures differed only because a PNG drawn on a Linux runner is never
-   byte-identical to one drawn on a laptop. Compare exactly what carries the result, and test
-   everything else for the property that matters — that a figure was regenerated, not that its
-   bytes match. This is Part 2's *a test that fires on correct behaviour is worse than no test*,
-   met in CI.
+   **A check that is always red stops being read.** Measured 2026-09-24: one repository's `main` had
+   failed on every run for fourteen days, and two merges landed on it unnoticed: its figures
+   differed only by machine (see Part 4, *Corollary: generated artifacts*). This is Part 2's *a test
+   that fires on correct behaviour is worse than no test*, met in CI.
 
    **Somebody has to look across the organisation.** Failure emails arrive one push at a time and
    become background. A scheduled digest of every red `main` and failing open pull request is
@@ -523,7 +477,9 @@ down beside the forms rather than left to be inferred from a pair of examples.
 
 **American spelling** — `optimization`, not `optimisation`. Lowercase, hyphen-separated, numbers
 zero-padded. Not a style preference: see the cost below. A name freezes into every badge URL and
-every install line in the repo, and those are not corrected by a rename.
+every install line in the repo, and those are not corrected by a rename. A rename redirects the
+repo URL; it does not redirect anything already copied out of it. A name freezes into badge URLs,
+install lines and the Zenodo record, and a rename after the first release breaks all three.
 
 **Because the two forms invert, neither is findable by the other audience's search.** That is
 the price of the inversion and it is paid in the organisation's repo list, where both forms
@@ -639,8 +595,8 @@ the example at the top reads `lithium-optsc-energies-2024` and not `lithium-opts
 
 **This is a judgement call, so a session proposes the name and Jones confirms it** before the repo
 is made public or released. Propose it with the route that produced it and the spelled-out
-alternative. A name freezes into badge URLs, install lines and the Zenodo record, and a rename after
-the first release breaks all three. (`geothermal-siting-su-2025` followed rule 1 literally; it was
+alternative. A name freezes (see *Repository names lead with what the searcher already knows*).
+(`geothermal-siting-su-2025` followed rule 1 literally; it was
 caught and renamed `geothermal-siting-sustainability-2025` before its first release, 2026-10-01.)
 
 **The discriminator is *published*, not *has a DOI*.** A DOI test has a false negative: a
@@ -658,9 +614,7 @@ already formed by those rules, and a teaching repo behind a paper takes it too.
 
 #### Cost of getting it wrong
 
-A repo name freezes **every hosted-notebook badge URL** and **every `pip install git+https://…`
-line** in the repo. A rename redirects the repo URL; it does not redirect anything already copied
-out of it.
+What a name freezes: see *Repository names lead with what the searcher already knows*.
 
 **Count both substitutions before renaming, and count them again immediately before running the
 replace.** There are two, and only one looks like a placeholder — `USERNAME` announces itself, while
@@ -1108,7 +1062,7 @@ A year folder and a function folder sitting at the same level is ambiguous the m
 code: does it go in `code/` or in `2026/`? **Answer it in the folder's own README rather than leaving
 it to instinct**, because two people will resolve it differently and both will be reasonable.
 
-The Green Building answer, which generalises: **code lives in `code/`, with the year in the
+The answer that generalises: **code lives in `code/`, with the year in the
 subfolder name** — `code/ret-2025/`, `code/treed-opt/`. The year folders hold outputs, never sources.
 
 ### `00-ADMIN/` earns the zero
@@ -1207,7 +1161,7 @@ at the top, or under the heading of the one section that was overtaken. It asser
 about the subject - it tells a reader who arrived at an old file that a newer one exists.
 Without it, append-only guarantees that **the stalest document is the one a search finds
 first.** The successor cites the predecessor in turn, so the relation survives either file
-being read alone. **And the index carries it**: a supersession that is not in the index has
+being read alone. **And the folder's index carries it**: a supersession that is not in the index has
 not happened, because the index is the read path.
 
 **An undated file's staleness is a mechanical check, not a stamp.** It carries a `Verified
@@ -1358,9 +1312,12 @@ filename**, so a bad bundle cannot overwrite a good one.
 
 A bare mirror whose `origin` is a local path is not a backup either way: it is a second copy
 on the same disk whose link to the original breaks the moment the original moves or is
-deleted, and it goes on reporting success until something asks it to fetch.
+deleted, and it goes on reporting success until something asks it to fetch. It is also **not
+safely disposable**, because nothing inside it says whether it is the last one.
 
----
+Two symmetric errors follow, and a plan should say which it is avoiding: deleting a mirror
+that turned out to be the only copy, and preserving one on the assumption it is, when the
+content is reachable elsewhere.
 
 ---
 
@@ -1453,6 +1410,10 @@ what was done, and the paper what was found.
 **Use git when the thing changes and you would want to know what changed** — code, notebooks,
 prose under revision, anything where "what did this look like before" is a real question.
 
+Flag this on sight:
+
+- Version control by filename: `script_v2.py`, `module.py.bak`, `final_FINAL/`.
+
 **Do not use git for:**
 
 - **Binaries and finished outputs.** Git stores them badly and history is permanent, so a
@@ -1471,8 +1432,7 @@ prose under revision, anything where "what did this look like before" is a real 
     git check-ignore -v <a file that must never be committed>     # verify, do not assume
     git add . && git commit
 
-The `check-ignore` step is not optional. A credential in history means rotating the
-credential, not amending the commit.
+Why the `check-ignore` step is not optional: see Part 1, *Git history is permanent*.
 
 ### GitHub: when, and when never
 
@@ -1482,8 +1442,7 @@ unmanaged surface.
 
 **Never publish:**
 
-- Anything sensitive, or adjacent to an education record. Consolidated observations about
-  students are education-record adjacent even when no name appears — see Part 0.
+- Anything sensitive, or adjacent to an education record — see Part 0.
 - Anything that maps a credential exposure. **Publishing a map of an exposure is worse than
   publishing a key that has already been rotated**, because the map says where to look and
   what is still worth trying.
@@ -1492,8 +1451,7 @@ unmanaged surface.
 
 **How:** `gh repo create <name> --private`, with the name built per *Repository names lead
 with what the searcher already knows*. Add `LICENSE` **always**, and `CITATION.cff` if it
-will be cited — see Part 5. Without a licence the repo is under exclusive copyright, and the
-students you handed it to have no permission to run it. Private is the default and public is
+will be cited — see Part 5. Private is the default and public is
 the decision.
 
 ### Retiring a project: seven things trail it
@@ -1518,7 +1476,7 @@ Deleting the folder handles three of them. **The other four are why orphans accu
 **Before deleting anything, verify the replacement exists.** Clone first, check the file
 count and the tracked count, and only then remove the original. And verify "it is all pushed"
 rather than accepting it: check `git log --branches --not --remotes`, and compare local tags
-against the remote's **peeled** refs.
+against the remote's **peeled** refs (see Part 5, *The DOI does not need remembering*).
 
 ### Retiring a record
 
@@ -1888,7 +1846,7 @@ goes stale, and a guard that watches it is a second thing to maintain.
 > **The URL names a ref, and for anything handed to students that ref is a
 > release tag.** `main` moves. A notebook fetching `main` silently changes its
 > answer when somebody edits a table, which is *every number in the prose comes
-> from a run* failing from the outside in. Part 1 rule 8 already says to tag what
+> from a run* (Part 6) failing from the outside in. Part 1 rule 8 already says to tag what
 > you hand out; this is where it bites.
 
 **None of this gets round the repository being private.** Measured 2026-09-07: a
@@ -1998,16 +1956,18 @@ writes its own version into every PNG, and a tight bounding box is computed from
 the same figure regenerated on another machine differs in bytes and even in pixel dimensions.
 Compare images byte-for-byte only on the machine that maintains them. Everywhere else, compare
 **presence**, and write beside the comparison that presence is all it checks. An exact comparison
-run anywhere else passes only on the machine that wrote the files.
+run anywhere else passes only on the machine that wrote the files. Compare exactly what carries the
+result, and test everything else for the property that matters — that a figure was regenerated,
+not that its bytes match.
 
 ---
 
 ### Corollary: the agreement assertion protects the models, not the checks
 
-Part 4 pairs `src/` with `notebooks/` and makes one assertion compare them. An archetype-A project
-also has `scripts/run_all.py`, and that script should not hold a third copy of the model — it calls
-the package. What it does hold is a second copy of the **checks**: the same invariants, thresholds
-and tolerances the notebook asserts, written again in a different file.
+This Part pairs `src/` with `notebooks/` and makes one assertion compare them. An archetype-A
+project also has `scripts/run_all.py`, and that script should not hold a third copy of the model —
+it calls the package. What it does hold is a second copy of the **checks**: the same invariants,
+thresholds and tolerances the notebook asserts, written again in a different file.
 
 **Nothing compares those.** The agreement assertion covers the model implementations and is silent
 about the assertions themselves. So a threshold corrected in a notebook does not reach the script,
@@ -2025,7 +1985,7 @@ does not reach — sitting outside the very mechanism that protects the model be
 
 **The remedy is not to remember to grep.** That is a requirement living in prose, and Part 6 says
 those have already failed. Remove the copies instead: a threshold used in two places **is a
-parameter**, and Part 8 already flags parameters living anywhere but config. Put it in the package,
+parameter**, and Part 1 rule 2 already puts parameters in config. Put it in the package,
 import it in both the notebook and `run_all.py`, and the duplication is gone rather than tracked.
 
 Where it genuinely cannot be shared, **assert the copies against each other**. Two lines that fail
@@ -2065,8 +2025,7 @@ it."
                       "This notebook will not choose for you.")
   ```
 
-- **Tag what you hand out.** Students following a link months later should get the
-  version you taught, not the branch you are mid-refactor on.
+- **Tag what you hand out** (see Part 1, rule 8).
 
 ### Every published repo carries a licence AND a citation
 
@@ -2075,7 +2034,9 @@ copyright notice travel with the code, and no permissive licence compels a citat
 mechanisms and a repo meant to be cited needs both.
 
 **LICENSE** — MIT unless the repo has commercial potential, in which case weigh Apache-2.0 for its
-patent grant. UTA encourages open-access models and leaves the choice to the author.
+patent grant. UTA encourages open-access models and leaves the choice to the author. Without a
+licence the repo is under exclusive copyright, and the students you handed it to have no
+permission to run it.
 
 **A repo that ships data needs a second licence, because the first one does not cover it.**
 This document requires instance tables in `data/raw/` and committed figures and results. MIT
@@ -2114,8 +2075,8 @@ one-time edit and not a per-release chore. The order is forced — you cannot ha
 first release:
 
 1. Add `CITATION.cff` with no `doi:` field
-2. If the repo is private, ask Jones before making it public (see *Contributions from outside
-   the organisation*: approving the release is not approving the visibility change).
+2. If the repo is private, ask Jones before making it public (see Part 0, *Contributions from
+   outside the organisation are safe by construction*).
    Connect the repo in Zenodo, tag a release. **Set the licence on the deposit explicitly** —
    it is a required field and it defaults to CC-BY, so a repo licensed MIT is deposited under
    a content licence unless you say otherwise.
@@ -2125,6 +2086,18 @@ first release:
 
 For a paper repo, cross-reference both ways: the paper's DOI in `CITATION.cff`, the code's DOI in
 the paper's data-availability statement.
+
+**In the paper, the VERSION DOI. In `CITATION.cff`, the concept DOI.** They are different
+requests and the difference only appears later. `CITATION.cff` answers *how do I cite this
+software* - which should follow corrections, so the concept DOI is right and never needs
+touching. A data-availability statement answers *what produced these numbers* - which must not
+follow corrections, because the paper's numbers came from one version and a corrected repo
+produces others.
+
+Since this repo stays unlocked precisely so errata can land, that drift is not hypothetical:
+it is the intended behaviour of the policy. A paper naming the concept DOI resolves, forever,
+to code that no longer matches it - and it resolves successfully, which is why nothing reports
+it.
 
 **Make the tag yourself, on the exact commit, before releasing.** `gh release create vX --target
 <sha>` silently reuses an existing tag `vX` and ignores `--target`, and `gh release list` cannot
@@ -2136,12 +2109,15 @@ a published version cannot be deleted, only superseded by the next one.
     git ls-remote origin "refs/tags/vX^{}"      # must print <sha>
     gh release create vX --verify-tag
 
+**A tag comparison must peel the ref.** `git ls-remote --tags` returns the **tag object** sha for
+an annotated tag; `git rev-list -n1` returns the **commit**. Comparing those two manufactures a
+mismatch on a tag that is perfectly in sync. Compare against `refs/tags/<name>^{}`, and say which
+you used — the same rule as quoting a hash without its normalisation.
+
 (sear-labs/geothermal-siting-sustainability-2025, 2026-10-01: a student's v1.0.0 tag at her import
 commit, with no release, took the release. Zenodo published that commit without `.zenodo.json`,
 under the repo's old name and without the author's suffix and ORCID. v1.0.1 from the right commit
 superseded it.)
-
----
 
 ---
 
@@ -2221,7 +2197,7 @@ Five defects, every one invisible to a passing suite:
 
 | Defect | Why the suite missed it |
 |---|---|
-| `pip install git+https://…` ships the package, not `data/` | a data directory at the repo root is not package data and is not in the wheel |
+| `pip install git+https://…` ships the package, not `data/` | see Part 4, *And the table has to be reachable from wherever the notebook runs* |
 | `Path(__file__).resolve().parents[2]` | correct only in a source checkout; from site-packages it lands on `Lib/`, so the error reads like a corrupt download |
 | a relative `"../scripts/run_all.py"` | resolves outside the repo the moment the notebook runs from anywhere but its own folder |
 | `subprocess.run(capture_output=True)` printing only `.stdout` | swallows stderr; a failing script printed one empty line and looked like it had done nothing |
@@ -2293,7 +2269,7 @@ exactly the change it existed to catch. Nothing about a green run said so.
 
 That is a measurement. A green suite on its own is not.
 
-This is *test the probe before you trust a clean result* (Part 12) in a second setting — there a
+This is *test the probe before you trust a clean result* (below) in a second setting — there a
 search that should return zero, here a test that should pass. **Both are instruments whose negative
 result means nothing until they have produced a positive one.**
 
@@ -2308,26 +2284,59 @@ Two traps specific to guards of this kind, both found while fixing the one above
   two differ. Record it as a known limit and add an explicit map — **do not loosen the check to
   accommodate it.**
 
+#### Test the probe before you trust a clean result
+
+Scanning a repo's whole history for credential-shaped values returned **zero matches.** A session
+nearly recorded “nothing exposed”. The probe was broken — a wrong `git grep` invocation against a
+commit tree, so it searched nothing. **Searching nothing and finding nothing looks exactly like
+searching everything and finding nothing.**
+
+What caught it was running the same probe against a commit already known to contain the string. It
+returned four files at once.
+
+> **A search that is supposed to return zero must first be shown capable of returning non-zero.**
+> Point it at a known positive — an old commit, a copy, a line you add on purpose — and confirm it
+> fires. Only then does a clean result mean anything.
+
+This is the sharpest form of the pattern already in this section: **a narrow check that agrees with
+itself.** It is worst for absence checks — secret scans, “did the substitution leave survivors”,
+“is the old name gone” — because there the *desired* answer and the *broken* answer are the same
+output, so nothing about the result invites a second look.
+
+**A working probe can still ask the wrong question.** The canary proves the tool fires. It does
+not prove the thing is *named, stored and served* where you looked, and each of the following
+zeros was a correct answer to the query and a false answer to the question: a deck searched by
+filename whose content sat in three other decks under other names; a folder spelled `Syllubus`;
+scraped text holding non-breaking spaces, so a multi-word match reported an updated page as
+unchanged; an API endpoint that lists one kind of quiz and not the newer kind; a topic present
+only as a column in a data file, at another scale. **Point the canary at a positive of the same
+kind as the target**: a known instance under a different name, encoding or endpoint. Where none
+exists, search on a second, independent key (content for a filename, a title for a path, a
+number for a word), and normalise before matching. **Report the query with the result.** "Not
+found under `X` in `Y`" is a measurement; "missing" is a conclusion the search never reached.
+*"No trace" requires enumerating replicas* (Part 12) is the same failure with locations in place
+of names.
+
 #### A passing check shows what it compared, by how much, and over what
 
 Watching a check fail proves it *can* fire. It does not show that the run in front of you
 compared the right thing, with room to spare, across everything its name claims. A check that
 prints only "passed" hides all three, and each has hidden a real defect:
 
-- **Against what: the authority, not a neighbour.** Assertions written against *displayed*
-  numbers test the rounding. A byte comparison against output the same machine just wrote
-  passes only there. Two worked examples compared with each other looked inconsistent, when both
-  were consistent and both contradicted their document's rule. **Copies meant to be identical
-  are compared with each other**, as Part 4 does. **Instances meant to follow a rule are each
-  compared with the rule.**
+- **Against what: the authority, not a neighbour.** Assertions written against *displayed* numbers
+  test the rounding. A byte comparison against output the same machine just wrote passes only there
+  (see Part 4, *Corollary: generated artifacts*). Two worked examples compared with each other
+  looked inconsistent, when both were consistent and both contradicted their document's rule.
+  **Copies meant to be identical are compared with each other**, as Part 4 does. **Instances meant
+  to follow a rule are each compared with the rule.**
 - **By how much: print the margin.** Print the compared values and their difference, as the
   agreement assertion does. A check that went vacuous whenever an error was exactly zero, and a
   bit-exact comparison that failed only on CI, were each caught by a printed number.
 - **Over what: a check's name is a claim about its reach.** A test named "no absolute paths in
-  source" opened one file, and the leak it existed for shipped in a notebook it never read. A
-  style guard covers what is drawn through it, not a chart another library rasterised, and a
-  geometry check cannot see inside an image. Print the count of inputs actually read, and say
-  what the check does not cover.
+  source" opened one file, and the leak it existed for shipped in a notebook it never read. A style
+  guard covers what is drawn through it, not a chart another library rasterised, and a geometry
+  check cannot see inside an image. Print the count of inputs actually read, and say what the check
+  does not cover.
 
 ---
 
@@ -2357,22 +2366,16 @@ was reporting the wrong thing, and making it fail is what turned the requirement
 measurement.
 
 **Guard it against passing vacuously.** A check that finds nothing to check must say so rather than
-report success over an empty set — `assert found, "no badge URLs found at all"`. A search that
-should return zero must first be shown capable of returning non-zero; see Part 12.
+report success over an empty set — `assert found, "no badge URLs found at all"`. For a search
+that should return zero, see *Test the probe before you trust a clean result*, above.
 
 #### The address is longer than it looks
 
-`github/<owner>/<repo>/blob/<branch>/<path>` is **four** values. `owner/repo` reads as the whole
-address and is two-thirds of one, which is why the branch stayed invisible in 45 files that were
-otherwise correct. Same shape as the half-placeholder, one segment further right.
+The branch is part of the address: see Part 0, *How this document reaches a project: it is
+pointed at, never copied*.
 
-**Set the branch once, machine-wide, so it is never a per-repo question:**
-
-    git config --global init.defaultBranch main
-
-Git still defaults to `master` when this is unset, while GitHub, every badge and every tool assume
-`main`. Repos born on GitHub get `main`; repos born from `git init` get `master`. **Nobody chooses
-this**, and it silently splits a lab's repos in half.
+**Set the branch once, machine-wide, so it is never a per-repo question:** see
+[`NEW-MACHINE.md`](NEW-MACHINE.md), step 2.
 
 **Which is which, so the question is never reasoned out under pressure:** `master` is **git's**
 default and `main` is **GitHub's**. A bare `git init` still produces `master` in git 2.51 unless
@@ -2438,30 +2441,9 @@ modes that recur, and both are invisible until someone looks.
 
 ## Part 8 — Anti-patterns
 
-Flag these on sight:
-
-- A notebook that reimplements what a module does, **with nothing checking they
-  agree**. (The notebook reimplementing it is fine — see Part 4. The missing check
-  is the defect.)
-- Parameters buried in function bodies instead of config *(in `src/`)*.
-- Instance data typed into both the notebook and the package, with nothing
-  comparing the two copies.
-- A single `output/` folder mixing intermediates with final results.
-- Committing large or regenerable data "just in case."
-- `sys.path.insert` hacks instead of a proper installable package.
-- Unpinned dependencies in a repo tied to published results or handed to students.
-- Deferring the README and tests to "after the paper is done."
-- A dashboard that recomputes on every page load.
-- Version control by filename: `script_v2.py`, `module.py.bak`, `final_FINAL/`.
-- **A shared document duplicated anywhere — a zip, a deck, a PDF, or another repo.** Every
-  copy drifts, and a copy inside a container cannot even be diffed, gitignored or checked by
-  CI, so it does not merely go stale: nothing can tell you that it has. **Ship a pointer to
-  the source.** See Part 0.
-- Library-grade rigor for a one-off analysis (over-engineering) or analysis-grade
-  looseness for a shared library (under-engineering).
-- A helper function above the narration of the same material *(in `notebooks/`)*.
-- A teaching notebook whose numbers cannot be checked because it shipped stripped
-  of outputs.
+*Retired.* This Part restated other Parts as things not to do. Each anti-pattern now sits only with
+the rule it breaks: version control by filename in Part 2c, *Git: when, and when not*, and a shared
+document duplicated anywhere in Part 0, *Why a pointer and not a drop-in copy*.
 
 ---
 
@@ -2482,95 +2464,18 @@ Flag these on sight:
 
 ## Part 10 — Things to copy
 
-The two below are prose, and belong here. The **files** to copy are in
-[`templates/`](templates/README.md) — a smoke test, a CI workflow and a `CITATION.cff`, each
-carrying its guidance in its own comments. That directory's README also lists the bring-up steps
-that are not files at all, which is why they are the ones that get skipped.
+Everything to copy is in [`templates/`](templates/README.md). The **files** are a smoke test, a CI
+workflow and a `CITATION.cff`, each carrying its guidance in its own comments. That directory's
+README also lists the bring-up steps that are not files at all, which is why they are the ones that
+get skipped.
 
 ### The pre-ship checklist
 
-Before a teaching notebook goes to students:
-
-- [ ] Zero function definitions above the "streamlined version" heading.
-- [ ] Every code cell in the teaching section has markdown above it.
-- [ ] Longest teaching cell is short enough to read without scrolling.
-- [ ] At least one "predict before you run" prompt, before the first result.
-- [ ] Any wrapper appears *after* the narration, with a reproduction check.
-- [ ] The Part 4 agreement assertion is present and passes.
-- [ ] Instance tables loaded from one shared file; knobs written out inline.
-- [ ] The package takes the data as an argument, so a reader's edit keeps the
-      assertion green.
-- [ ] Runs top to bottom in a fresh kernel, on a clean machine, with no local files.
-- [ ] Shipped executed — outputs and figures committed.
-- [ ] Every specific number in the prose came from that run, not from memory.
-- [ ] Deliberate blanks fail with a message, not a traceback.
-- [ ] Seeds set and printed wherever anything is stochastic.
-- [ ] Dependencies pinned with upper bounds; kernel metadata matches what ran.
-- [ ] **Branch checked before the first push** — every badge and install URL names the branch the
-      repo is actually on. Free to fix now; a live rename later.
-- [ ] **Repo name confirmed** — it freezes every badge and install line; a rename does not redirect
-      what has already been copied out.
-- [ ] Each of the two above enforced by something that **fails**, not by a line in the README.
-- [ ] **The badge was clicked** — or its equivalent run: a fresh clone from GitHub, into a clean
-      environment, every cell executed. Compiling and a green suite do not cover this.
-- [ ] No `capture_output=True` that prints only one stream.
-- [ ] **Every guard has been watched to fail** — defect injected, check red, restored, check green.
+Moved to [`templates/pre-ship-checklist.md`](templates/pre-ship-checklist.md).
 
 ### The prompt block
 
-Paste this into a chat when asking an assistant to write or revise teaching code.
-
-> **Teaching-code style — follow this exactly.**
->
-> Write the top of the notebook step by step, not abstracted. One idea per cell,
-> with a markdown cell above each code cell explaining what it does and why.
-> **No function definitions and no loops in the teaching section** unless the loop
-> is genuinely mechanical repetition of an identical step. Print something after
-> each step so the reader can see it worked.
->
-> Where a single argument or line carries the concept, say so in the markdown
-> explicitly. Before any solve, fit or simulation, add a one-line prompt asking the
-> reader to predict the result first.
->
-> If the notebook needs the same construction several times, you may add a
-> streamlined version **at the bottom**, under a heading that says so, with one
-> sentence explaining why it is being wrapped now.
->
-> Do not put a helper function before the narrated walkthrough of the same
-> material. If one already exists there, move it to the bottom — or, if the project
-> has a package, move it out of the notebook into the package.
->
-> **If a package holds the same model, the notebook's last cell must import it,
-> run the same case, and assert the two agree to a tolerance the computation actually
-> supports.** Deliberate
-> duplication is fine; deliberate duplication with nothing comparing the copies is
-> how a fix gets applied in three places out of four.
->
-> **Split the numbers into tables and knobs.** A knob is a scalar carrying a
-> concept — a rate, a count, a limit, anything the narration explains or invites
-> the reader to change. Knobs stay written out in the cell, and the notebook hands
-> them to the package explicitly, so the assertion already covers them. A table is
-> instance data — many entries, indexed by the model's sets, named nowhere in the
-> prose. Tables live in one file both the notebook and the package read, because
-> if each types its own copy a failed assertion cannot distinguish a typo in the
-> data from a bug in a constraint. Load the table, render it, and then print the
-> dictionary form so the key — `gen`, `(stage, region)`, whatever the model looks
-> values up by — is explicit rather than implied by punctuation. Have the package
-> take the data as an argument and never re-read the file, so a reader's edit
-> flows into both the hand-built model and the check and the assertion stays
-> green. Then add a commented-out worked example of overriding one entry.
->
-> Every specific number in the prose must come from actually running the code, not
-> from memory. If the prose names a particular outcome, check the answer is unique
-> — where several answers tie, different libraries or seeds produce different results
-> and the text is wrong for some readers. Break the tie with a real effect rather
-> than vaguer prose; where the degeneracy is structural, assert the invariants and
-> teach the degeneracy.
->
-> The notebook must run top to bottom on a clean machine with no local data files:
-> fall back to generated data with a loud message saying the fallback is not an
-> acceptable submission. Where the reader must make a choice, raise an explanatory
-> error rather than letting it crash with a `NameError`.
+Moved to [`templates/teaching-code-prompt.md`](templates/teaching-code-prompt.md).
 
 ---
 
@@ -2606,15 +2511,14 @@ That third row is the non-obvious one. Git state is shared even when files are n
 **Yes — put them in different folders and it is completely fine.** Decks in the presentations
 folder, reports in the project folder. That is the good case and needs no ceremony.
 
-**Same folder is the question to ask.** If both are in one folder and it is a git repo, apply §2.
-If it is not a repo and they genuinely touch different files, it usually works — just keep both of
-them out of any shared index file, and do not let either run something folder-wide.
+**Same folder is the question to ask.** If both are in one folder and it is a git repo, see *The
+branch rule — it is actually a WORKTREE rule*, below. If it is not a repo and they genuinely touch
+different files, it usually works — just keep both of them out of any shared index file, and do not
+let either run something folder-wide.
 
 ---
 
 ### The branch rule — it is actually a WORKTREE rule
-
-You half-remembered this one, and the distinction matters:
 
 **A branch alone does not help. It makes things worse.**
 
@@ -2626,10 +2530,10 @@ folder changes underneath chat B mid-task, and B has no idea. That is worse than
 own branch, backed by the same repository:
 
 ```bash
-git worktree add ../REE-figures figures-work
+git worktree add ../project-figures figures-work
 ```
 
-Now chat A works in `REE 4301/`, chat B works in `REE-figures/`. Different folders on disk, so
+Now chat A works in `project/`, chat B works in `project-figures/`. Different folders on disk, so
 they physically cannot overwrite each other. Same repo underneath, so you merge normally when done.
 Claude Code has this built in — a chat can enter a worktree and work isolated.
 
@@ -2644,9 +2548,7 @@ git commit -m "message" -- path/one.md path/two.md
 ```
 
 **Not** `git add <paths>` followed by a plain `git commit`. A plain `git commit` takes the
-**entire index**, including files another session staged. Verified in a scratch repo 2026-09-02:
-with `a.txt` staged by a simulated other session, `git add b.txt && git commit` committed *both*;
-`git commit -- b.txt` committed only `b.txt` and left `a.txt` staged.
+**entire index**, including files another session staged. Verified in a scratch repo 2026-09-02.
 
 **A new file needs one more step, and it is where both recorded sweeps happened.** `git commit
 -- <path>` refuses a file git has never seen, and the natural recovery, `git add` and then a
@@ -2656,13 +2558,12 @@ the same paths:
     git add -- notes/new-note.md
     git commit -m "message" -- notes/new-note.md README.md
 
-**Never stage by directory in a shared repo.** `git add -A notes` takes every untracked file
-under `notes/`, including another session's half-written one, because a path scope cannot
-express authorship. The result is a commit whose message is false about part of its content,
-and nothing reports it until someone asks the history who wrote a file. *(Optional, one
-sighting:)* A push is wider still, since it sends every local commit, including one another
-session left unpushed on purpose. Read `git log origin/<branch>..HEAD` before pushing from a
-shared clone.
+**Never stage by directory in a shared repo.** `git add -A notes` takes every untracked file under
+`notes/`, including another session's half-written one, because a path scope cannot express
+authorship. The result is a commit whose message is false about part of its content, and nothing
+reports it until someone asks the history who wrote a file. A push is wider still, since it sends
+every local commit, including one another session left unpushed on purpose. Read
+`git log origin/<branch>..HEAD` before pushing from a shared clone.
 
 Otherwise:
 - **Commit is the handoff.** Before leaving a chat, have it commit its own work.
@@ -2749,36 +2650,7 @@ spend one command finding out.
 
 #### A third corollary, 2026-09-04 — test the probe before you trust a clean result
 
-Scanning a repo's whole history for credential-shaped values returned **zero matches.** I nearly
-recorded “nothing exposed”. The probe was broken — a wrong `git grep` invocation against a commit
-tree, so it searched nothing. **Searching nothing and finding nothing looks exactly like searching
-everything and finding nothing.**
-
-What caught it was running the same probe against a commit already known to contain the string. It
-returned four files at once.
-
-> **A search that is supposed to return zero must first be shown capable of returning non-zero.**
-> Point it at a known positive — an old commit, a copy, a line you add on purpose — and confirm it
-> fires. Only then does a clean result mean anything.
-
-This is the sharpest form of the pattern already in this section: **a narrow check that agrees with
-itself.** It is worst for absence checks — secret scans, “did the substitution leave survivors”,
-“is the old name gone” — because there the *desired* answer and the *broken* answer are the same
-output, so nothing about the result invites a second look.
-
-**A working probe can still ask the wrong question.** The canary proves the tool fires. It does
-not prove the thing is *named, stored and served* where you looked, and each of the following
-zeros was a correct answer to the query and a false answer to the question: a deck searched by
-filename whose content sat in three other decks under other names; a folder spelled `Syllubus`;
-scraped text holding non-breaking spaces, so a multi-word match reported an updated page as
-unchanged; an API endpoint that lists one kind of quiz and not the newer kind; a topic present
-only as a column in a data file, at another scale. **Point the canary at a positive of the same
-kind as the target**: a known instance under a different name, encoding or endpoint. Where none
-exists, search on a second, independent key (content for a filename, a title for a path, a
-number for a word), and normalise before matching. **Report the query with the result.** "Not
-found under `X` in `Y`" is a measurement; "missing" is a conclusion the search never reached.
-*"No trace" requires enumerating replicas*, below, is the same failure with locations in place
-of names.
+Stated in Part 6, *Test the probe before you trust a clean result*.
 
 #### A fourth corollary, 2026-09-04 — never conclude from sanitized output
 
@@ -2905,9 +2777,9 @@ what authority the scheduled task is given.
 
 #### For work at this scale specifically
 
-The inventory jobs — 60 project folders, 17 class folders, ~200 GB — are the good case: wide read,
-narrow answer, no writes. The GitHub, DNS and Zenodo work is the bad case, all of it irreversible
-and all of it needing accumulated context.
+Inventory jobs across many folders are the good case: wide read, narrow answer, no writes. The
+GitHub, DNS and Zenodo work is the bad case, all of it irreversible and all of it needing
+accumulated context.
 
 **Peers and subagents are not substitutes.** A peer session catches what you did not think to ask,
 because it has its own context and arrived from somewhere else. A subagent answers exactly what you
@@ -2949,17 +2821,8 @@ Every entry below produced a confident wrong answer, and in each the tool report
 They are recorded individually because the general rule — *verify the outcome, not the step* —
 did not stop any of them from happening; naming the specific shape is what does.
 
-#### `$?` after a command substitution is not the exit code you think
-
-    printf '%-40s rc=%s\n' "$(basename "$m")" "$?"     # WRONG
-
-Arguments expand left to right, so the command substitution runs first and `$?` reports
-*its* status. This was used to verify four bare mirrors; all four reported `rc=0` and one
-was actually `rc=128`, against a remote that had been deleted minutes earlier. It is the
-same failure as piping into `head` and reading the pipeline's status, arriving by a
-different route — and it is worse, because there is no pipe to notice.
-
-**Capture the status into a variable on the very next line, before anything else runs.**
+The traps that are shell, git or language facts are recorded in [`HISTORY.md`](HISTORY.md). The
+two below stay here, because each is a rule with no other home.
 
 #### An idle session still holds its working directory
 
@@ -2970,29 +2833,6 @@ a lock. On Windows the error is `Device or resource busy`.
 
 Archiving the session stops the process and releases it; closing its window does not.
 **Before any folder-wide move, list the sessions and their working directories.**
-
-#### `rm -rf` on a pinned directory partially succeeds
-
-It removes every child, then fails on the directory itself. You get an error message *and*
-an empty folder. Reading only the error concludes nothing happened; the contents are gone.
-**Check what remains rather than reading the exit status.**
-
-#### A missing `.git/index` looks exactly like mass deletion
-
-With no index, `git status` reports every path in `HEAD` as a staged deletion and every
-path on disk as untracked — 1,530 deletions against 1,521 files present and untouched.
-It reads as catastrophe and is nothing: `git reset` rebuilds the index from `HEAD` and
-touches no file in the working tree.
-
-**Do not "fix" it by committing.** That is the one action that makes the phantom deletions
-real.
-
-#### A tag comparison must peel the ref
-
-`git ls-remote --tags` returns the **tag object** sha for an annotated tag; `git rev-list -n1`
-returns the **commit**. Comparing those two manufactures a mismatch on a tag that is
-perfectly in sync. Compare against `refs/tags/<name>^{}`, and say which you used — the same
-rule as quoting a hash without its normalisation.
 
 #### "No trace" requires enumerating replicas, not deleting the visible copy
 
@@ -3009,63 +2849,3 @@ false, because the search's scope was one machine and the claim's scope was all 
 **Before reporting that something is gone, list where it could be.** Other machines on the
 account, bundles, mirrors, the sync service's own trash, and any transcript that quoted it.
 A count of locations checked belongs beside the count of hits.
-
-#### A mirror can silently become the last copy
-
-The same event from the other side. A bare mirror whose `origin` is a local path is a weak
-backup — but it is also **not safely disposable**, because nothing inside it says whether it
-is the last one. Its `origin` still names a path that may no longer exist, and it goes on
-reporting success until something asks it to fetch.
-
-Two symmetric errors follow, and a plan should say which it is avoiding: deleting a mirror
-that turned out to be the only copy, and preserving one on the assumption it is, when the
-content is reachable elsewhere.
-
-#### "Not on `main`" is a claim about trees; content is a claim about blobs
-
-An unreachable commit whose *tree* is absent from `main` has not necessarily lost anything.
-The tree records an arrangement; the blobs are the bytes. Measured on six orphaned commits:
-three had trees found nowhere on `main`, and **all three referenced zero blobs absent from
-it** — the extra objects were the commit and tree containers, not content.
-
-**Stop at the blob level, or the analysis manufactures alarm.** The same shape as comparing
-an unpeeled tag ref: a difference at the wrong layer reads as a difference in substance.
-
-#### A backslash passes through more interpreters than you wrote
-
-"Use raw strings" handles one layer, the language literal. A backslash in a command may also be
-read by the tool call that carries it, the shell, a heredoc, `printf`, a regex (whose *pattern*
-and *replacement* have different syntaxes, so `\1` in a replacement is a backreference), and a
-JSON encoder. Each may consume a level, and most consumptions are legal: `\b` and `\f` became
-control characters with no warning, and the one warning that fired named `\s`, **the survivor,
-not the casualties.** The silent losses cluster where zero is the desired answer: `\+` in a
-regex meant to prove absence matched nothing and reported success.
-
-**Name every layer before writing the backslash, and check the parsed value, not the file.** A
-JSON round-trip re-encodes a control character as the text `\b`, so a byte scan comes back clean
-while the value is corrupt. To repair, build the character (`chr(92)`), write through a script
-file rather than a heredoc, and assert the rewrite count after re-reading from disk, because a
-repair that matched nothing reports success as well.
-
-#### A leading dot is not an extension separator
-
-`os.path.splitext('.env')` returns `('.env', '')`, and `pathlib`'s `.suffix` agrees: to Python, a
-name that *starts* with a dot has no extension. So a scan that selects by extension skips every
-`.env` and reports clean, and a validator that types files by extension flags every
-`_rels/.rels`, which its package format types by the text after the last dot. One call, one
-silent miss, one false alarm. **Decide what "type" means for the consumer, write it once as a
-function, and give its canary a dotfile.**
-
----
-
-## The one-line versions
-
-> **Engineering:** if a clean clone can't reproduce it with one command, it's broken.
->
-> **Teaching:** abstraction is the reward for understanding, not the route to it.
-> Put it at the bottom.
->
-> **The boundary:** keep both copies on purpose — and make one assertion compare them.
->
-> **Records:** would a stale copy mislead, or merely be old? The first is overwritten, the
-> second is never rewritten — and neither is deleted until something curated holds what it held.

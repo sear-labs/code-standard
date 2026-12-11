@@ -7,8 +7,8 @@ machine up in four steps and changes nothing else.
 
 **What it will do:** set git's default branch to `main`; clone this repository somewhere you
 choose; append a pointer to `~/.claude/CLAUDE.md` without overwriting what is already there;
-and read Part 0. It will not copy the standard into your projects — that is the one thing this
-standard asks you not to do, and Part 0 explains why.
+and read `CLAUDE.md` whole. It will not copy the standard into your projects — that is the one
+thing this standard asks you not to do, and Part 0 explains why.
 
 ---
 
@@ -21,7 +21,7 @@ The standard is ONE document, public, and is POINTED AT — never copied:
 
 Do these four things. Verify each by its RESULT, not by the command exiting cleanly.
 
-1. Read the WHOLE standard, once, now — all of it, not only the parts named here:
+1. Read `CLAUDE.md` whole, once, now:
    https://raw.githubusercontent.com/sear-labs/code-standard/main/CLAUDE.md
 
    It is one document on purpose and its halves contradict each other on purpose, so
@@ -35,7 +35,9 @@ Do these four things. Verify each by its RESULT, not by the command exiting clea
 2. Make git agree with every convention around it:
        git config --global init.defaultBranch main
    Verify: `git config --global init.defaultBranch` returns `main`. Without this, git
-   creates `master` while every badge, tool and URL assumes `main`.
+   creates `master` while every badge, tool and URL assumes `main`. Repos born on GitHub
+   get `main`; repos born from `git init` get `master`. **Nobody chooses this**, and it
+   silently splits a lab's repos in half.
 
 3. Clone the standard for speed and offline reading. The clone is a convenience, never
    the address:

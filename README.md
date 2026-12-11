@@ -49,7 +49,8 @@ A pointer costs one deliberate read, cannot drift, and cannot be edited into a c
 |---|---|
 | `CLAUDE.md` | The standard. Read it; do not copy it. |
 | `gitignore-starter` | Rename to `.gitignore` and commit it **first**, before any other file. |
-| `templates/` | Scaffolding that **is** copied — a licence-free smoke test, a CI workflow, `CITATION.cff`. See [`templates/README.md`](templates/README.md) for why copying is right here and wrong for the document. |
+| `templates/` | Scaffolding that **is** copied — a licence-free smoke test, a CI workflow, `CITATION.cff`, the teaching pre-ship checklist and the teaching-code prompt. See [`templates/README.md`](templates/README.md) for why copying is right here and wrong for the document. |
+| `HISTORY.md` | The incidents behind some of the rules. History, not rules; nothing in it binds. |
 
 ## The order that matters when starting a project
 
