@@ -144,8 +144,7 @@ modules you read in your first report.
 **That decision is Jones's, every time: ask before changing any repository's visibility**, in
 either direction. Approving a Zenodo release is not approval to make the repo public at that
 moment; they are separate steps. If the release route needs the repo public, that is the moment to
-ask, not a reason to skip asking. (A session made a repo public early on 2026-10-01 after the
-release was approved.)
+ask, not a reason to skip asking.
 
 Headings there that other text cites:
 
@@ -183,7 +182,7 @@ Headings there that other text cites:
 
 > RULE: Merge rights do not change either way: Jones only, on both.
 
-> RULE: **Public by default. Until the PI decides, keep three things off public hosts: data that can't be public, drafts before submission, and anything worth protecting.**
+> RULE: **GitHub holds code, data and analysis. Notes, outlines, briefs, presentations and drafts live in the lab Drive; the published paper is where the writing becomes public. Public by default otherwise: until the PI decides, keep data that can't be public and anything worth protecting off public hosts.**
 
 > RULE: answered by **not adding them as collaborators**, never by tightening a branch rule.
 
