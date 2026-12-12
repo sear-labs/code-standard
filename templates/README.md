@@ -65,6 +65,12 @@ testpaths = ["tests"]
 # An archived original (Archetype P) is never corrected, and notebooks are
 # narrative rather than modules. Neither is what CI is guarding.
 extend-exclude = ["archive", "notebooks"]
+
+[tool.ruff.lint]
+# Name the rule set: ruff's default grew sharply in 0.17, and an unnamed set
+# changes under you when ruff is upgraded. These are real errors only; add more
+# (for example "W", "I") by choice, after fixing what they find.
+select = ["E4", "E7", "E9", "F"]
 ```
 
 Run `pytest -q` and `ruff check .` **before** the first push. A CI run that is red on day one gets
