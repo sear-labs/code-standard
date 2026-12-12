@@ -144,8 +144,7 @@ modules you read in your first report.
 **That decision is Jones's, every time: ask before changing any repository's visibility**, in
 either direction. Approving a Zenodo release is not approval to make the repo public at that
 moment; they are separate steps. If the release route needs the repo public, that is the moment to
-ask, not a reason to skip asking. (A session made a repo public early on 2026-10-01 after the
-release was approved.)
+ask, not a reason to skip asking.
 
 Headings there that other text cites:
 
@@ -182,6 +181,8 @@ Headings there that other text cites:
 > RULE: **Keeping them in one repository forces the stricter rule onto both**
 
 > RULE: Merge rights do not change either way: Jones only, on both.
+
+> RULE: **GitHub holds code, data and analysis. Notes, outlines, briefs, presentations and drafts live in the lab Drive; the published paper is where the writing becomes public. Public by default otherwise: until the PI decides, keep data that can't be public and anything worth protecting off public hosts.**
 
 > RULE: answered by **not adding them as collaborators**, never by tightening a branch rule.
 
@@ -504,6 +505,8 @@ what was done, and the paper what was found.
   transcript lives on one machine and is not a record.
 - Lines are never rewritten. A reversal or correction is a new line citing the date of the line
   it changes.
+- Credit decisions (Part 1) and holdbacks (Part 0) get lines too. A holdback line says what and why,
+  never how. Start from `templates/DECISIONS.md`.
 - One log per project. Where a project has a repository, this is its log, and its `00-ADMIN/`
   README points here instead of keeping a second. A folder with no repository keeps its log in
   `00-ADMIN/` (Part 2b).
