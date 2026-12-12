@@ -294,31 +294,32 @@ the rule wins unless overridden explicitly.
    outputs without running anything. State it in the README so it reads as a
    choice, not an accident.
 
-6. **Tests exist and CI runs them on a clean machine.** At minimum a smoke test:
-   does it run end to end, are the outputs sane. The clean machine matters more
-   than the test count — it catches "works on my laptop."
+6. **Tests exist and run on a clean checkout.** At minimum a smoke test: does it run end to
+   end, are the outputs sane. A clean checkout catches "works on my laptop", above all a file the
+   code reads that was never committed.
 
-   **`templates/` in this repository carries both, ready to copy** — a smoke test that needs no
-   solver and a workflow that needs no configuration. Before it shipped, seven repositories migrated
-   in one morning, each with a `tests/` directory holding a single `.gitkeep` and no CI. **An empty
-   `tests/` fails silently and reads as passing**, which is worse than no directory at all. If tests
-   are genuinely deferred, ship one that skips with a reason.
+   - **Public repositories:** CI runs the tests on every push.
+   - **Private repositories:** Actions minutes are unpaid, so CI does not run. Before a pull
+     request is opened or updated, run the fast tests from a fresh clone with
+     `templates/check-clean.sh`, and put its command and result in the pull request.
+   - Mark solver runs and long simulations `slow`; the clean check skips them. Heavy runs are
+     recorded by their run logs (Part 2), not by this check.
 
-   **A push is finished when its CI run has been read, not when `git push` returns.** Read the
-   run for the commit you pushed (`gh run watch <id> --exit-status`) and report what it said.
-   Never merge a pull request whose checks are red or still running. If `main` is already red,
-   say so before adding to it: a change merged onto a red `main` has its own result hidden inside
-   the old failure. Branch protection, which would enforce this, is not available on private
-   repositories in a free organisation, so nothing on GitHub's side refuses the merge.
+   **`templates/` carries the smoke test, the workflow and the script, ready to copy.** **An empty
+   `tests/` fails silently and reads as passing**, which is worse than no directory at all. If
+   tests are genuinely deferred, ship one that skips with a reason.
 
-   **A check that is always red stops being read.** Measured 2026-09-24: one repository's `main` had
-   failed on every run for fourteen days, and two merges landed on it unnoticed: its figures
-   differed only by machine (see Part 4, *Corollary: generated artifacts*). This is Part 2's *a test
-   that fires on correct behaviour is worse than no test*, met in CI.
+   **A push is finished when its check has been read, not when `git push` returns.** On a public
+   repository, read the CI run for the commit you pushed (`gh run watch <id> --exit-status`); on a
+   private one, the clean check's result. Never merge a pull request whose checks are red, still
+   running, or not recorded. If `main` is already red, say so before adding to it: a change merged
+   onto a red `main` has its own result hidden inside the old failure.
 
-   **Somebody has to look across the organisation.** Failure emails arrive one push at a time and
-   become background. A scheduled digest of every red `main` and failing open pull request is
-   what turns fourteen days into one week at most.
+   **A check that is always red stops being read.** A private repository keeps its workflow manual
+   (`workflow_dispatch` only), so a run that cannot start never shows as a red check.
+
+   **Somebody has to look across the organisation:** a scheduled digest of every red `main`, failing
+   pull request, and private pull request with no recorded check.
 
 7. **The README says how to run it.** Install, run, expected inputs, expected
    outputs, what's deliberately committed, and who did what (see *Every repository
