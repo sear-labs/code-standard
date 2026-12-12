@@ -217,6 +217,10 @@ def check_b(s, out):
                 t = m.group(1)
                 if re.match(r"^[a-z]+:", t) or t.startswith("<"):
                     continue
+                # a placeholder such as ../... is an example, not a link; Windows resolves
+                # "..." to the current folder, so without this the check passes there and fails on Linux
+                if "..." in t:
+                    continue
                 n_links += 1
                 path, _, anchor = t.partition("#")
                 full = os.path.normpath(os.path.join(base, path)) if path else os.path.join(s.root, name)
