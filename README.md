@@ -47,7 +47,8 @@ A pointer costs one deliberate read, cannot drift, and cannot be edited into a c
 
 | File | |
 |---|---|
-| `CLAUDE.md` | The standard. Read it; do not copy it. |
+| `CLAUDE.md` | The standard: every rule that applies to every session. Read it; do not copy it. |
+| `details/` | The rest of the standard, one module per condition. `CLAUDE.md` says when to read each, and quotes its boxed rules. |
 | `gitignore-starter` | Rename to `.gitignore` and commit it **first**, before any other file. |
 | `templates/` | Scaffolding that **is** copied — a licence-free smoke test, a CI workflow, `CITATION.cff`, the teaching pre-ship checklist and the teaching-code prompt. See [`templates/README.md`](templates/README.md) for why copying is right here and wrong for the document. |
 | `HISTORY.md` | The incidents behind some of the rules. History, not rules; nothing in it binds. |
