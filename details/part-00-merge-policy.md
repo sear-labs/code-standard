@@ -136,3 +136,31 @@ So the pull request is a **rate limiter and a record**, and the merge restrictio
 authorisation. The first is what stops a run of small changes going in one at a time, each one
 quietly invalidating the last — which is how most of the errors in this document's own history were
 made, and then found.
+
+#### What stays off public hosts: public by default, three holdbacks
+
+**Public by default. Until the PI decides, keep three things off public hosts: data that can't be public, drafts before submission, and anything worth protecting.**
+
+Research here is public by default; holding something back is a named exception, not general
+caution. The three:
+
+1. **Data that can't be public:** private information, data under licence or sponsor terms, and
+   others' unpublished data. These stay off permanently, not until a decision.
+2. **Drafts and project writing:** outlines, briefs, presentations and rough drafts stay in the lab
+   Drive until the paper is submitted. GitHub holds code, data and analysis. A request to "save" or
+   "back up" a draft is met by copying it to the Drive, not by committing it.
+3. **Anything worth protecting:** a possible invention (a new method, device or process), or what
+   keeps a tool ahead of a copy (data the lab maintains, improvements made after the paper). A
+   public repository, talk, poster or preprint is a public disclosure, and disclosure can bar a
+   patent: the United States allows a year after it, most countries none. That is the one case
+   where waiting is cheap and going public early cannot be undone. The PI decides, case by case;
+   no office has to clear it.
+
+**When something is worth protecting,** the paper's version goes public, tagged and frozen, with its
+methods, validation protocol and benchmark data, which is what the paper promised. Data, updates and
+improvements made after it live in a private companion repository.
+
+**Every holdback gets a dated line in `DECISIONS.md`** (Part 2c): what was held back and why, and
+who decided. The line says what and why, not how it works, because the log is written as if the
+repository were public. Together with the Contributions section's Conceptualization role (Part 1), these lines are the
+dated record of who conceived what, which is what any later IP question asks for.

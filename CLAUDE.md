@@ -183,6 +183,8 @@ Headings there that other text cites:
 
 > RULE: Merge rights do not change either way: Jones only, on both.
 
+> RULE: **Public by default. Until the PI decides, keep three things off public hosts: data that can't be public, drafts before submission, and anything worth protecting.**
+
 > RULE: answered by **not adding them as collaborators**, never by tightening a branch rule.
 
 > RULE: **Do not make a repo public to gain protection it does not need.**
@@ -496,6 +498,8 @@ what was done, and the paper what was found.
   transcript lives on one machine and is not a record.
 - Lines are never rewritten. A reversal or correction is a new line citing the date of the line
   it changes.
+- Credit decisions (Part 1) and holdbacks (Part 0) get lines too. A holdback line says what and why,
+  never how. Start from `templates/DECISIONS.md`.
 - One log per project. Where a project has a repository, this is its log, and its `00-ADMIN/`
   README points here instead of keeping a second. A folder with no repository keeps its log in
   `00-ADMIN/` (Part 2b).
