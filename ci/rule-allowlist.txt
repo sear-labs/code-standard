@@ -1,0 +1,7 @@
+# Module sections that use rule language (never, must, always, do not) and that the core does not
+# quote, each with the reason no quote is needed. Check (e) of ci/check_standard.py reads this file.
+# One line per section: details/<module>.md#<heading-slug> | <reason>
+# An entry that no longer names a section needing it fails the check, so this list cannot go stale.
+details/part-00-merge-policy.md#contributions-from-outside-the-organisation-are-safe-by-construction | Its one rule, that visibility is Jones's decision every time, is kept in full in CLAUDE.md Part 0; the rest is the reasoning that outside pull requests cost triage, not safety.
+details/part-02c-project-life.md#nothing-is-created-for-you-and-that-is-the-problem | Describes what a session creates by default; "never" reports what happens, and the section states no rule.
+details/part-12-sessions.md#do-not-spawn | The bullets complete the heading's prohibition; the test they apply is quoted from *When to use a subagent*.

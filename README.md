@@ -52,6 +52,33 @@ A pointer costs one deliberate read, cannot drift, and cannot be edited into a c
 | `gitignore-starter` | Rename to `.gitignore` and commit it **first**, before any other file. |
 | `templates/` | Scaffolding that **is** copied — a licence-free smoke test, a CI workflow, `CITATION.cff`, the teaching pre-ship checklist and the teaching-code prompt. See [`templates/README.md`](templates/README.md) for why copying is right here and wrong for the document. |
 | `HISTORY.md` | The incidents behind some of the rules. History, not rules; nothing in it binds. |
+| `ci/` | The check that keeps `CLAUDE.md` and `details/` consistent, and the allowlist it reads. |
+
+## What the check enforces
+
+`.github/workflows/standard-check.yml` runs `ci/check_standard.py`, which needs only the Python
+standard library, on every pull request and every push to `main`. It fails when:
+
+- **Size:** `CLAUDE.md` is over 6,750 words. Part 0 and the script both state the number, and the
+  check compares them. A later addition to the core removes as much as it adds.
+- **Links:** a relative link or a named `details/` path does not resolve, or a `#anchor` is not a
+  heading slug as GitHub makes it.
+- **Coverage:** a module has no router entry in `CLAUDE.md`, or its "Read when" line differs from
+  the router's.
+- **Quotes:** a `> RULE:` quote in `CLAUDE.md` is not verbatim in its module, whitespace aside.
+- **Rule language:** a module sentence using *never*, *must*, *always* or *do not* sits in a section
+  the core does not quote, and `ci/rule-allowlist.txt` does not name that section with a reason.
+- **Router:** a "Read when" condition holds a command, or *never*, *always* or *must*.
+- **Templates:** a file in `templates/` cites a Part, a rule or a heading that does not exist, or
+  carries a `> RULE:` quote that no longer matches the standard.
+- **Cross-references:** a "Part N", "Part N, *Heading*" or "see *Heading*" names nothing.
+
+Run it locally with `python ci/check_standard.py`. Each check prints how many items it read, so a
+pass says what it covered.
+
+**It blocks nothing until it is a required status check.** Only the owner can make it one, in the
+branch protection for `main`, by requiring the `standard-check` status. Until then a red run is a
+warning, and a pull request can still merge over it.
 
 ## The order that matters when starting a project
 
