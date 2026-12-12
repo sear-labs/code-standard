@@ -8,6 +8,10 @@
 #      fails here, which is the point: that is the failure a laptop never shows.
 #   2. Runs the FAST tests there with the Python environment you already have active. Rebuild the
 #      environment only when environment.yml / requirements change (pass --fresh-env to do so).
+#      --fresh-env is also the only test that the declared packages are complete in a repository
+#      that will never be public (CI never runs there): use it before a submission or a hand-off.
+#      A repository going public does not need it: CI runs once it is public, and Part 5 waits
+#      for that run to pass before tagging a release.
 #   3. Skips tests marked `slow` (solver runs, long simulations). Register the marker once in
 #      pyproject.toml:   [tool.pytest.ini_options] markers = ["slow: solver or long runs"]
 #      Heavy runs are recorded by their run logs, not by this check.

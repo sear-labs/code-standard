@@ -91,7 +91,10 @@ first release:
 
 1. Add `CITATION.cff` with no `doi:` field
 2. If the repo is private, ask Jones before making it public (see Part 0, *Contributions from
-   outside the organisation are safe by construction*).
+   outside the organisation are safe by construction*). Making it public turns CI on for the first
+   time (Part 1 rule 6): **wait for it to pass on the commit you will tag before tagging**, because
+   CI is the first check on a clean machine with only the declared packages, and a deposited
+   version cannot be deleted, only superseded.
    Connect the repo in Zenodo, tag a release. **Set the licence on the deposit explicitly** —
    it is a required field and it defaults to CC-BY, so a repo licensed MIT is deposited under
    a content licence unless you say otherwise.
