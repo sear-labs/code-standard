@@ -1,5 +1,9 @@
 # Copy to .github/workflows/ci.yml. Needs no secrets and no configuration.
 #
+# PUBLIC repositories only, where Actions are free. In a PRIVATE repository the organisation's
+# Actions minutes are not paid for: delete the push and pull_request triggers below, keeping
+# workflow_dispatch, and run templates/check-clean.sh before each pull request instead.
+#
 # Deliberately installs NO solver and NO licence. That is the point: this job
 # is the "clean machine" in Part 1 rule 6, and a test that needs a licence to
 # pass belongs somewhere else.

@@ -33,6 +33,7 @@ not the substance: seven `tests/` folders holding one `.gitkeep` each, and no CI
 | `tests/test_smoke.py` | Licence-free smoke test for Archetype A. Set three constants, delete what does not apply. |
 | `.github/workflows/ci.yml` | Runs that suite on a clean machine on every push. No secrets, no configuration. |
 | `CITATION.cff` | Citation metadata, with the three things this organisation has got wrong called out inline. |
+| `check-clean.sh` | The clean check for a private repository (Part 1 rule 6): fast tests and lint on a fresh clone of the committed state, with one line to paste into the pull request. |
 | `DECISIONS.md` | The shape of a project's decisions log (Part 2c), with example design, credit, holdback and reversal lines. |
 | `pre-ship-checklist.md` | The checklist to run before a teaching notebook goes to students. Moved from the standard's Part 10. |
 | `teaching-code-prompt.md` | The prompt block to paste when asking an assistant to write or revise teaching code. Moved from the standard's Part 10. |
@@ -50,6 +51,7 @@ cp -r <code-standard>/templates/tests            tests/
 cp -r <code-standard>/templates/.github          .github/
 cp    <code-standard>/templates/CITATION.cff     CITATION.cff
 cp    <code-standard>/templates/DECISIONS.md     DECISIONS.md
+cp    <code-standard>/templates/check-clean.sh   scripts/check-clean.sh   # private repositories
 ```
 
 Then, in `pyproject.toml`:

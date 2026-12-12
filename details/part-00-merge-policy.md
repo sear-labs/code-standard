@@ -149,6 +149,19 @@ Drive. The published paper is where the writing becomes public, and the reposito
 "back up" a draft is met by copying it to the Drive, not by committing it. Drafts already in a
 repository move to the Drive the next time someone works in that repository.
 
+- **"The lab Drive" is the SEAR Labs Google Drive.** The PI's institutional OneDrive is his own
+  storage; files that do not belong in a repository may also stay there, so a project folder
+  already on OneDrive does not move.
+- **A repository with no remote** keeps the writing it already holds until it gets one; new
+  writing goes to the Drive. The rule guards against a repository becoming public, which a
+  local-only repository cannot do by accident.
+- **A session kickoff note** (`KICKOFF.md` and the like) is an instruction to a chat, not
+  writing: keep it out of git, untracked or excluded, and do not copy it to the Drive.
+- **History keeps what a later commit deletes** (Part 1, *Git history is permanent*). When a
+  repository whose history holds drafts goes public, publish a fresh repository from its
+  current tree instead of rewriting this one. The same applies to a repository already public
+  whose history holds drafts; creating the new one and changing visibility are the PI's.
+
 What does belong, because it is part of the code and analysis: the README; documentation that
 explains the code, model or data; `DECISIONS.md` and `CLAUDE_LOG.md` (Part 2c); and figures and
 tables the code generates. Teaching repositories (Part 3) are the exception: their written
