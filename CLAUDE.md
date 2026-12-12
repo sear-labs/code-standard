@@ -301,7 +301,8 @@ the rule wins unless overridden explicitly.
    - **Public repositories:** CI runs the tests on every push.
    - **Private repositories:** Actions minutes are unpaid, so CI does not run. Before a pull
      request is opened or updated, run the fast tests from a fresh clone with
-     `templates/check-clean.sh`, and put its command and result in the pull request.
+     `templates/check-clean.sh`, and put its command and result in the pull request. It also
+     lints; only errors new since the base branch turn it red.
    - Mark solver runs and long simulations `slow`; the clean check skips them. Heavy runs are
      recorded by their run logs (Part 2), not by this check.
 
