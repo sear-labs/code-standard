@@ -368,6 +368,14 @@ Visualization; Supervision; Project administration; Funding acquisition. For exa
     AI tools: <assistant> — drafted test scaffolding and refactors; directed and reviewed by Surname2.
     Funding: <as the agreement allows>.
 
+**Read when** a paper, poster, report or release names its authors or contributors: [`details/part-01-credit.md`](details/part-01-credit.md).
+
+> RULE: **The PI is always first or last author, and always the corresponding author.**
+
+> RULE: **A student is an author when they did a substantial part of the work, reviewed the manuscript, and agree to be named; otherwise they are acknowledged.**
+
+> RULE: **The defaults are a starting point: record the project type and any departure in `DECISIONS.md`.**
+
 ### Naming
 
 **Read when** a repository, folder or file series is named, or a person is named in prose or a
