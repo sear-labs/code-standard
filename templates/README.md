@@ -51,7 +51,8 @@ cp -r <code-standard>/templates/tests            tests/
 cp -r <code-standard>/templates/.github          .github/
 cp    <code-standard>/templates/CITATION.cff     CITATION.cff
 cp    <code-standard>/templates/DECISIONS.md     DECISIONS.md
-cp    <code-standard>/templates/check-clean.sh   scripts/check-clean.sh   # private repositories
+git -C <code-standard> show HEAD:templates/check-clean.sh > scripts/check-clean.sh   # private repositories; the committed copy keeps LF
+echo '*.sh text eol=lf' >> .gitattributes                                            # so Windows checkouts keep it LF
 ```
 
 Then, in `pyproject.toml`:

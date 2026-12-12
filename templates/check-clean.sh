@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# Copy to scripts/check-clean.sh. The clean check for a PRIVATE repository (code standard, Part 1
+# Copy the COMMITTED file, not a Windows working copy: that may have CRLF endings, which both bash
+# and the linter reject.   git -C <code-standard> show HEAD:templates/check-clean.sh > scripts/check-clean.sh
+# and add `*.sh text eol=lf` to the repo's .gitattributes so its own checkouts keep LF.
+#
+# The clean check for a PRIVATE repository (code standard, Part 1
 # rule 6): the organisation does not pay for Actions minutes, so CI does not run on private repos.
 #
 # What it does, and why it is cheap:
@@ -14,6 +18,8 @@
 #      for that run to pass before tagging a release.
 #   3. Skips tests marked `slow` (solver runs, long simulations). Register the marker once in
 #      pyproject.toml:   [tool.pytest.ini_options] markers = ["slow: solver or long runs"]
+#      If the repo has a pytest.ini, register it there instead (markers = slow: solver or long
+#      runs): pytest reads pytest.ini first and then ignores pyproject.toml entirely.
 #      Heavy runs are recorded by their run logs, not by this check.
 #   4. Prints one line to paste into the pull request.
 #
