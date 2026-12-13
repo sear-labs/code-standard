@@ -53,10 +53,32 @@ CRediT degrees are lead, equal or supporting (ANSI/NISO Z39.104).
 **A student is an author when they did a substantial part of the work, reviewed the manuscript, and agree to be named; otherwise they are acknowledged.**
 
 A substantial part means lead or equal on at least one of Methodology, Software, Investigation,
-Formal analysis, Data curation or Visualization. Agreement to be named follows the Part 1 rule on
-naming students in public repositories. A student who leaves the lab keeps authorship if they met
+Formal analysis, Data curation or Visualization. Agreement to be named follows *Naming students*
+below. A student who leaves the lab keeps authorship if they met
 the bar and review the final draft. The PI makes the final call on each paper, and where a journal's
 own authorship criteria are stricter, the journal governs.
+
+## Naming students
+
+**A student is named only in the credit files, and only with their agreement: the README's
+Contributions section and `CITATION.cff`. Everywhere else a student is referred to by role.**
+
+This holds in every repository, private or public, because any of them may become public.
+
+- "By role" means "the MS student", "the RA on the survey data" or "the student team", not a
+  first name, initials or a username. It covers code, comments and docstrings, test data and
+  fixtures, notebook outputs, docs, `DECISIONS.md`, `CLAUDE_LOG.md`, commit messages, branch
+  names, and pull-request and issue text.
+- A student's own commits carry their own Git account as author. That is theirs to choose, not a
+  breach of this rule; the message text still uses roles.
+- A name found outside the credit files is removed from the current tree in its own commit. Names
+  already in history stay until the repository is republished with fresh history (Part 0, *What
+  goes on GitHub*).
+- The PI and outside collaborators are named by surname wherever the work needs it.
+
+Credit is the one place a name serves the student, and the place they would look to check it. A
+name anywhere else is incidental and permanent: it survives in history, and a student can ask for
+a Contributions line to change but cannot withdraw a name scattered through code and commits.
 
 ## AI tools
 

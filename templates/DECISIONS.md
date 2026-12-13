@@ -7,8 +7,8 @@ Copy to the repository root as DECISIONS.md. The rules are in the code standard,
 One line per decision:  YYYY-MM-DD — <decision> — <why, one clause> — <who decided>
 - Add the line when the decision is made, before the chat or meeting ends.
 - Never rewrite a line. A reversal or correction is a new line that cites the date it changes.
-- Write as if the repository were public: decisions about the work, people by surname, a student
-  only with their agreement, nothing an agreement keeps private.
+- Write as if the repository were public: decisions about the work, people by surname, students
+  by role, nothing an agreement keeps private.
 - A holdback line says what was held back and why, never how it works.
 Delete this comment once the first real line is in.
 
