@@ -70,8 +70,16 @@ This holds in every repository, private or public, because any of them may becom
   first name, initials or a username. It covers code, comments and docstrings, test data and
   fixtures, notebook outputs, docs, `DECISIONS.md`, `CLAUDE_LOG.md`, commit messages, branch
   names, and pull-request and issue text.
+- Notebook metadata counts. Google Colab writes the editor's Google display name and account id
+  into each cell's `executionInfo`; strip it before committing (e.g. `nbstripout`).
 - Before publication `CITATION.cff` names no student; students are added when the paper or
   report is out and its author list is final.
+- `pyproject.toml` `authors` (and any other package metadata) follows the `CITATION.cff` rule: no
+  student before publication.
+- A citation of published work names its authors as published, wherever it appears: a reference
+  list, a docstring, a README. So does a link to a public repository that a published work came
+  from, which may carry its author's account name. Citing a student's paper is credit, not a
+  breach.
 - `DECISIONS.md` records why a parameter or modelling choice was made, not who did what: a
   student who decided something appears there by role. The paper's or report's CRediT statement
   and the Contributions section are where roles are laid out.
