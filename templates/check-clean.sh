@@ -60,7 +60,11 @@ if [ "$fresh_env" = 1 ]; then
   # shellcheck disable=SC1091
   . "$tmp/venv/bin/activate" 2>/dev/null || . "$tmp/venv/Scripts/activate"
   python -m pip install --quiet --upgrade pip
-  if [ -f pyproject.toml ]; then pip install --quiet -e ".[dev]" || pip install --quiet -e .; fi
+  # Install the repo as a package only if it is one: a pyproject.toml that holds only tool settings
+  # (ruff, pytest) has no [project] table, and pip would fail on it before requirements.txt.
+  if { [ -f pyproject.toml ] && grep -q "^\[project\]" pyproject.toml; } || [ -f setup.py ]; then
+    pip install --quiet -e ".[dev]" || pip install --quiet -e .
+  fi
   if [ -f requirements.txt ]; then pip install --quiet -r requirements.txt; fi
 else
   # Use the active environment, but import THIS clone's code, not the working copy's.
