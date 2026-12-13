@@ -61,6 +61,6 @@ own authorship criteria are stricter, the journal governs.
 ## AI tools
 
 An AI tool holds no CRediT role and is not an author (Part 1). It is credited in two places: the
-README's AI-tools line, naming the roles it supported (usually Software, Visualization, Writing –
+README's AI-tools line, naming the work it supported (usually Software, Visualization, Writing –
 original draft, and finding sources) and who directed it; and, for a paper, the journal's own AI-use
 declaration. Work an AI tool did under a person's direction counts as that person's contribution.

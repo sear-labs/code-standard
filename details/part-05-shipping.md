@@ -91,8 +91,9 @@ first release:
 
 1. Add `CITATION.cff` with no `doi:` field
 2. If the repo is private, ask Jones before making it public (see Part 0, *Contributions from
-   outside the organisation are safe by construction*). Making it public turns CI on for the first
-   time (Part 1 rule 6): **wait for it to pass on the commit you will tag before tagging**, because
+   outside the organisation are safe by construction*). Before making it public, restore the push and
+   pull_request triggers that a private repository removes from `ci.yml` (Part 1 rule 6); CI then
+   runs for the first time: **wait for it to pass on the commit you will tag before tagging**, because
    CI is the first check on a clean machine with only the declared packages, and a deposited
    version cannot be deleted, only superseded.
    Connect the repo in Zenodo, tag a release. **Set the licence on the deposit explicitly** —

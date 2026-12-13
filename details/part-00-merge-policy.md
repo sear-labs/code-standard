@@ -4,7 +4,7 @@
 session, states this module's condition, and quotes its boxed rules. This file holds the rules for
 that condition, with their reasons.*
 
-**Read when** merge rights, visibility, collaborators or archive state change.
+**Read when** merge rights, visibility, collaborators or archive state change, or writing is about to be committed.
 
 ---
 
@@ -160,7 +160,8 @@ repository move to the Drive the next time someone works in that repository.
 - **History keeps what a later commit deletes** (Part 1, *Git history is permanent*). When a
   repository whose history holds drafts goes public, publish a fresh repository from its
   current tree instead of rewriting this one. The same applies to a repository already public
-  whose history holds drafts; creating the new one and changing visibility are the PI's.
+  whose history holds drafts; creating the new one and changing visibility are the PI's. The old
+  repository stays private and is archived, not deleted.
 
 What does belong, because it is part of the code and analysis: the README; documentation that
 explains the code, model or data; `DECISIONS.md` and `CLAUDE_LOG.md` (Part 2c); and figures and
@@ -176,8 +177,7 @@ caution:
    keeps a tool ahead of a copy (data the lab maintains, improvements made after the paper). A
    public repository, talk, poster or preprint is a public disclosure, and disclosure can bar a
    patent: the United States allows a year after it, most countries none. That is the one case
-   where waiting is cheap and going public early cannot be undone. The PI decides, case by case;
-   no office has to clear it.
+   where waiting is cheap and going public early cannot be undone. The PI decides, case by case.
 
 **When something is worth protecting,** the paper's version goes public, tagged and frozen, with its
 methods, validation protocol and benchmark data, which is what the paper promised. Data, updates and

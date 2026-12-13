@@ -29,7 +29,7 @@ but Jones wanted a say first.)
 > at nothing. A path is true of one machine — the rule two sections above says exactly that, and
 > this paragraph was its counter-example.
 
-## Part 1, rule 6: tests exist and CI runs them
+## Part 1, rule 6: tests exist and run on a clean checkout
 
 This rule was, until 2026-09-15, described here and shipped nowhere, and the result was measurable:
 seven repositories migrated in one morning, each with a `tests/` directory holding a single
@@ -39,11 +39,9 @@ Measured 2026-09-24: one repository's `main` had failed on every run for fourtee
 merges landed on it unnoticed. Every table matched; six figures differed only because a PNG drawn on
 a Linux runner is never byte-identical to one drawn on a laptop.
 
-From about 2026-12-07 the organisation's Actions minutes for private repositories were refused
-("recent account payments have failed or your spending limit needs to be increased"), so every
-private repository showed a red check on every push. On 2026-12-12 the PI decided the billing
-would not be changed: private repositories check locally from a fresh clone, and public ones keep
-CI, which GitHub provides free.
+From about 2026-12-07 Actions stopped running on the organisation's private repositories, so every
+private repository showed a red check on every push. On 2026-12-12 the PI decided that private
+repositories check locally from a fresh clone, and public ones keep CI, which GitHub provides free.
 
 ## Part 12: committing when you are not the only writer
 
