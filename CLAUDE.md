@@ -351,8 +351,8 @@ The README ends with a **Contributions** section.
 - `Funding: <what the agreement allows to be named>`. Name only what the funder permits to be
   public; where it permits nothing, leave the line out. Licence terms are in `LICENSE` (Part 5);
   do not restate them.
-- In a public repository, or one that may become public, name a student only with that
-  student's agreement. Never give an ID number.
+- Name a student only here, with their agreement, and in `CITATION.cff` once the work is
+  published; everywhere else, by role (credit module). Never give an ID number.
 - For a paper, the venue's own contribution statement governs, and the README does not
   contradict it.
 - The section does not change `CITATION.cff` (Part 5).
@@ -514,8 +514,7 @@ what was done, and the paper what was found.
   `00-ADMIN/` (Part 2b).
 - Write it as if the repository were public, because it may become so. Record decisions about
   the work, never observations about a student (Part 0), and nothing an agreement keeps private.
-  Name people by surname (Part 1); name a student only with that student's agreement, and never
-  give an ID number.
+  Name people by surname and students by role (Part 1), and never give an ID number.
 - `CLAUDE_LOG.md` records what a chat did; `DECISIONS.md` records what a person decided. A
   decision gets its line here even when the log mentions it.
 
