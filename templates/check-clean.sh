@@ -27,7 +27,8 @@
 #   4. Lints with the repo's own ruff rule set (a `select =` line), or with real errors only
 #      (E4,E7,E9,F) if it names none (`select` or `lint.select`). Errors already at the merge-base with the base branch
 #      (LINT_BASE, else origin/main, origin/master, main, master) do not fail the check; new
-#      (file, rule) pairs do, and are printed. A ruff error (exit 2, e.g. a bad config) always fails.
+#      (file, rule) pairs do, and are printed. A ruff error (exit 2, e.g. a bad config) always fails; so does a missing
+#      ruff when the repo has Python files.
 #   5. Prints one line to paste into the pull request.
 #
 # Usage:   bash scripts/check-clean.sh            # fast tests + lint on HEAD
@@ -111,13 +112,19 @@ if command -v ruff >/dev/null 2>&1; then
       lint_msg="ruff FAILED ($added new of $total; base $lint_base)"; fi
   elif [ "$lint_rc" -eq 1 ]; then lint_msg="ruff FAILED (no base branch to compare; set LINT_BASE)"
   elif [ "$lint_rc" -gt 1 ]; then lint_msg="ruff FAILED (ruff error, exit $lint_rc)"; fi
-else lint_rc=-1; fi
+else
+  # A gate that skips its lint silently is the failure this script exists to catch: a missing
+  # ruff fails whenever there is Python to lint (e.g. `pip install -e .` without `[dev]`).
+  npy=$(git ls-files '*.py' | wc -l | tr -d ' ')
+  if [ "$npy" -gt 0 ]; then lint_rc=3; lint_msg="ruff FAILED (not installed; $npy Python file(s) to lint)"
+  else lint_rc=0; lint_msg="ruff skipped (no Python files)"; fi
+fi
 secs=$(( $(date +%s) - start ))
 
 result="PASS"; [ "$test_rc" -ne 0 ] && result="FAIL"
 test_note=""; [ "$test_rc" -eq 5 ] && test_note=" (no tests collected)"
 [ "$lint_rc" -gt 0 ] && result="FAIL"
-case "$lint_rc" in 0) lint_txt="ruff clean" ;; -1) lint_txt="ruff not installed" ;; *) lint_txt="ruff FAILED" ;; esac
+case "$lint_rc" in 0) lint_txt="ruff clean" ;; *) lint_txt="ruff FAILED" ;; esac
 [ -n "$lint_msg" ] && lint_txt="$lint_msg"
 note=""; [ "$dirty" != 0 ] && note=" (working copy had $dirty uncommitted change(s), not checked)"
 
