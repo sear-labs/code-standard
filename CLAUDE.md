@@ -351,8 +351,8 @@ The README ends with a **Contributions** section.
 - `Funding: <what the agreement allows to be named>`. Name only what the funder permits to be
   public; where it permits nothing, leave the line out. Licence terms are in `LICENSE` (Part 5);
   do not restate them.
-- Name a student only here and in `CITATION.cff`, with their agreement; everywhere else, by
-  role (credit module). Never give an ID number.
+- Name a student only here, with their agreement, and in `CITATION.cff` once the work is
+  published; everywhere else, by role (credit module). Never give an ID number.
 - For a paper, the venue's own contribution statement governs, and the README does not
   contradict it.
 - The section does not change `CITATION.cff` (Part 5).

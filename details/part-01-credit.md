@@ -61,7 +61,8 @@ own authorship criteria are stricter, the journal governs.
 ## Naming students
 
 **A student is named only in the credit files, and only with their agreement: the README's
-Contributions section and `CITATION.cff`. Everywhere else a student is referred to by role.**
+Contributions section, and `CITATION.cff` once the paper or report is published. Everywhere else a
+student is referred to by role.**
 
 This holds in every repository, private or public, because any of them may become public.
 
@@ -69,6 +70,11 @@ This holds in every repository, private or public, because any of them may becom
   first name, initials or a username. It covers code, comments and docstrings, test data and
   fixtures, notebook outputs, docs, `DECISIONS.md`, `CLAUDE_LOG.md`, commit messages, branch
   names, and pull-request and issue text.
+- Before publication `CITATION.cff` names no student; students are added when the paper or
+  report is out and its author list is final.
+- `DECISIONS.md` records why a parameter or modelling choice was made, not who did what: a
+  student who decided something appears there by role. The paper's or report's CRediT statement
+  and the Contributions section are where roles are laid out.
 - A student's own commits carry their own Git account as author. That is theirs to choose, not a
   breach of this rule; the message text still uses roles.
 - A name found outside the credit files is removed from the current tree in its own commit. Names
