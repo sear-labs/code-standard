@@ -10,11 +10,12 @@ One line per decision:  YYYY-MM-DD — <decision> — <why, one clause> — <who
 - Write as if the repository were public: decisions about the work, people by surname, a student
   only with their agreement, nothing an agreement keeps private.
 - A holdback line says what was held back and why, never how it works.
-Delete this comment and the example lines below once the first real line is in.
--->
+Delete this comment once the first real line is in.
 
+Example lines:
 2026-01-15 — Model the supply chain as a min-cost flow LP, not a MILP — the paper needs duals as prices — Surname
 2026-01-15 — Project type: PI-led; Surname first author — the PI's idea, carried through by the PI — Surname
 2026-02-03 — Use EIA-860 2024 as the generator source, not the 2023 file — 2023 lacks retirements announced since — Surname
-2026-03-10 — Hold back the scenario-generation module from the public release — possibly patentable; PI to decide after submission — Surname
+2026-03-10 — Hold back post-paper data updates from the public release — maintained after the paper (Part 0) — Surname
 2026-04-22 — Reverses 2026-02-03: use EIA-860 2025 — released before submission, and the reviewer asked — Surname
+-->

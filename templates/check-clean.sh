@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 # Copy the COMMITTED file, not a Windows working copy: that may have CRLF endings, which both bash
-# and the linter reject.   git -C <code-standard> show HEAD:templates/check-clean.sh > scripts/check-clean.sh
+# and the linter reject. In Git Bash (PowerShell's `>` writes UTF-16):
+#   mkdir -p scripts && git -C <code-standard> show HEAD:templates/check-clean.sh > scripts/check-clean.sh
 # and add `*.sh text eol=lf` to the repo's .gitattributes so its own checkouts keep LF.
 #
 # The clean check for a PRIVATE repository (code standard, Part 1
-# rule 6): the organisation does not pay for Actions minutes, so CI does not run on private repos.
+# rule 6): CI does not run on private repos.
 #
 # What it does, and why it is cheap:
 #   1. Clones the COMMITTED state of this repository into a temporary folder. `git clone --local`
 #      shares objects on disk, so this takes seconds. A file the code reads but nobody committed
 #      fails here, which is the point: that is the failure a laptop never shows.
-#   2. Runs the FAST tests there with the Python environment you already have active. Rebuild the
-#      environment only when environment.yml / requirements change (pass --fresh-env to do so).
+#   2. Runs the FAST tests there with the Python environment you already have active. --fresh-env
+#      builds a new pip venv from pyproject.toml / requirements.txt instead; it does not read a conda
+#      environment.yml, so a conda project recreates that environment itself.
 #      --fresh-env is also the only test that the declared packages are complete in a repository
 #      that will never be public (CI never runs there): use it before a submission or a hand-off.
 #      A repository going public does not need it: CI runs once it is public, and Part 5 waits
@@ -20,9 +22,10 @@
 #      pyproject.toml:   [tool.pytest.ini_options] markers = ["slow: solver or long runs"]
 #      If the repo has a pytest.ini, register it there instead (markers = slow: solver or long
 #      runs): pytest reads pytest.ini first and then ignores pyproject.toml entirely.
-#      Heavy runs are recorded by their run logs, not by this check.
+#      Heavy runs are recorded by their run logs, not by this check. Collecting NO tests fails
+#      (pytest exit 5): an empty tests/ reads as passing. Deferred tests ship one that skips.
 #   4. Lints with the repo's own ruff rule set (a `select =` line), or with real errors only
-#      (E4,E7,E9,F) if it names none. Errors already at the merge-base with the base branch
+#      (E4,E7,E9,F) if it names none (`select` or `lint.select`). Errors already at the merge-base with the base branch
 #      (LINT_BASE, else origin/main, origin/master, main, master) do not fail the check; new
 #      (file, rule) pairs do, and are printed. A ruff error (exit 2, e.g. a bad config) always fails.
 #   5. Prints one line to paste into the pull request.
@@ -36,7 +39,12 @@
 set -euo pipefail
 
 fresh_env=0
-[ "${1:-}" = "--fresh-env" ] && fresh_env=1
+case "${1:-}" in
+  "") ;;
+  --fresh-env) fresh_env=1 ;;
+  *) echo "check-clean.sh: unknown argument '$1' (only --fresh-env)" >&2; exit 2 ;;
+esac
+[ "$#" -le 1 ] || { echo "check-clean.sh: one argument at most" >&2; exit 2; }
 
 root="$(git rev-parse --show-toplevel)"
 sha="$(git -C "$root" rev-parse --short HEAD)"
@@ -68,7 +76,7 @@ lint_rc=0
 # it did not add. A repository with its own ruff config gets exactly that config; one without
 # gets the long-standing default: syntax errors, undefined names, unused imports.
 ruff_args=(check .)
-if ! grep -Eqs '^[[:space:]]*select[[:space:]]*=' ruff.toml .ruff.toml pyproject.toml; then
+if ! grep -Eqs '^[[:space:]]*(lint\.)?select[[:space:]]*=' ruff.toml .ruff.toml pyproject.toml; then
   ruff_args+=(--select "E4,E7,E9,F")
 fi
 # One line per error, as "path CODE", sorted: the same error on another line still matches.
@@ -102,12 +110,13 @@ if command -v ruff >/dev/null 2>&1; then
 else lint_rc=-1; fi
 secs=$(( $(date +%s) - start ))
 
-result="PASS"; { [ "$test_rc" -ne 0 ] && [ "$test_rc" -ne 5 ]; } && result="FAIL"
+result="PASS"; [ "$test_rc" -ne 0 ] && result="FAIL"
+test_note=""; [ "$test_rc" -eq 5 ] && test_note=" (no tests collected)"
 [ "$lint_rc" -gt 0 ] && result="FAIL"
 case "$lint_rc" in 0) lint_txt="ruff clean" ;; -1) lint_txt="ruff not installed" ;; *) lint_txt="ruff FAILED" ;; esac
 [ -n "$lint_msg" ] && lint_txt="$lint_msg"
 note=""; [ "$dirty" != 0 ] && note=" (working copy had $dirty uncommitted change(s), not checked)"
 
 echo
-echo "Clean check: $result on $sha, fresh clone, $( [ "$fresh_env" = 1 ] && echo 'fresh venv' || echo 'existing env' ), '$test_cmd' exit $test_rc, $lint_txt, ${secs}s$note"
+echo "Clean check: $result on $sha, fresh clone, $( [ "$fresh_env" = 1 ] && echo 'fresh venv' || echo 'existing env' ), '$test_cmd' exit $test_rc$test_note, $lint_txt, ${secs}s$note"
 [ "$result" = PASS ]

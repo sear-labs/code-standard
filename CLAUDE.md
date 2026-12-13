@@ -138,7 +138,7 @@ modules you read in your first report.
 
 ### Merge policy across the organization
 
-**Read when** merge rights, visibility, collaborators or archive state change:
+**Read when** merge rights, visibility, collaborators or archive state change, or writing is about to be committed:
 [`details/part-00-merge-policy.md`](details/part-00-merge-policy.md).
 
 **That decision is Jones's, every time: ask before changing any repository's visibility**, in
@@ -299,8 +299,8 @@ the rule wins unless overridden explicitly.
    code reads that was never committed.
 
    - **Public repositories:** CI runs the tests on every push.
-   - **Private repositories:** Actions minutes are unpaid, so CI does not run. Before a pull
-     request is opened or updated, run the fast tests from a fresh clone with
+   - **Private repositories:** no CI. Before a pull request is opened or updated, or a direct push
+     to `main`, run the fast tests from a fresh clone with
      `templates/check-clean.sh`, and put its command and result in the pull request. It also
      lints; only errors new since the base branch turn it red.
    - Mark solver runs and long simulations `slow`; the clean check skips them. Heavy runs are
@@ -312,7 +312,7 @@ the rule wins unless overridden explicitly.
 
    **A push is finished when its check has been read, not when `git push` returns.** On a public
    repository, read the CI run for the commit you pushed (`gh run watch <id> --exit-status`); on a
-   private one, the clean check's result. Never merge a pull request whose checks are red, still
+   private one, the clean check run before it. Never merge a pull request whose checks are red, still
    running, or not recorded. If `main` is already red, say so before adding to it: a change merged
    onto a red `main` has its own result hidden inside the old failure.
 
@@ -689,9 +689,9 @@ document duplicated anywhere in Part 0, *Why a pointer and not a drop-in copy*.
 ## Part 10 — Things to copy
 
 Everything to copy is in [`templates/`](templates/README.md). The **files** are a smoke test, a CI
-workflow and a `CITATION.cff`, each carrying its guidance in its own comments. That directory's
-README also lists the bring-up steps that are not files at all, which is why they are the ones that
-get skipped.
+workflow, the clean check, `CITATION.cff` and `DECISIONS.md`, each with its guidance in comments.
+That directory's README also lists the bring-up steps that are not files, the ones most often
+skipped.
 
 ### The pre-ship checklist
 

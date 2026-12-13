@@ -14,7 +14,7 @@ version*, and four scaffolding zips carried not a stale copy but this document's
 whole generation back. Nothing reported any of it, and nothing could — a prose file has no way to
 notice that it disagrees with its source.
 
-A **copied test drifts loudly.** It runs, on every push, and when it stops matching the repository
+A **copied test drifts loudly.** It runs, in CI or in the clean check, and when it stops matching the repository
 it goes red and names the file. That is the same property the standard spends Part 6 asking for.
 The failure mode that makes copying a document unacceptable does not exist here.
 
@@ -31,7 +31,7 @@ not the substance: seven `tests/` folders holding one `.gitkeep` each, and no CI
 | | |
 |---|---|
 | `tests/test_smoke.py` | Licence-free smoke test for Archetype A. Set three constants, delete what does not apply. |
-| `.github/workflows/ci.yml` | Runs that suite on a clean machine on every push. No secrets, no configuration. |
+| `.github/workflows/ci.yml` | Runs that suite on a clean machine on every push, in public repositories. No secrets, no configuration. |
 | `CITATION.cff` | Citation metadata, with the three things this organisation has got wrong called out inline. |
 | `check-clean.sh` | The clean check for a private repository (Part 1 rule 6): fast tests and lint on a fresh clone of the committed state, with one line to paste into the pull request. |
 | `DECISIONS.md` | The shape of a project's decisions log (Part 2c), with example design, credit, holdback and reversal lines. |
@@ -51,6 +51,7 @@ cp -r <code-standard>/templates/tests            tests/
 cp -r <code-standard>/templates/.github          .github/
 cp    <code-standard>/templates/CITATION.cff     CITATION.cff
 cp    <code-standard>/templates/DECISIONS.md     DECISIONS.md
+mkdir -p scripts   # in Git Bash: PowerShell's > writes UTF-16
 git -C <code-standard> show HEAD:templates/check-clean.sh > scripts/check-clean.sh   # private repositories; the committed copy keeps LF
 echo '*.sh text eol=lf' >> .gitattributes                                            # so Windows checkouts keep it LF
 ```

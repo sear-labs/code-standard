@@ -1,13 +1,16 @@
 # Copy to .github/workflows/ci.yml. Needs no secrets and no configuration.
 #
-# PUBLIC repositories only, where Actions are free. In a PRIVATE repository the organisation's
-# Actions minutes are not paid for: delete the push and pull_request triggers below, keeping
-# workflow_dispatch, and run templates/check-clean.sh before each pull request instead.
+# PUBLIC repositories only, where Actions are free. In a PRIVATE repository CI is not used: delete
+# the push and pull_request triggers below, keeping workflow_dispatch, and run
+# templates/check-clean.sh before each pull request instead. Restore the triggers before the
+# repository goes public (Part 5), so CI runs on the commit you will tag.
 #
 # Deliberately installs NO solver and NO licence. That is the point: this job
 # is the "clean machine" in Part 1 rule 6, and a test that needs a licence to
 # pass belongs somewhere else.
 #
+# pyproject.toml must name ruff's rule set ([tool.ruff.lint] select, as templates/README.md
+# shows): without it a ruff upgrade widens the defaults and turns this red overnight.
 # Before the first push, check `ruff check .` locally. An archived original
 # (Archetype P) must not be linted -- it is never corrected -- and notebooks
 # are narrative, not modules. Scope it in pyproject.toml rather than deleting
@@ -49,7 +52,7 @@ jobs:
           pip freeze
 
       - name: Smoke tests
-        run: pytest -q
+        run: pytest -q -m "not slow"   # same set as the clean check; slow runs have run logs
 
       # After the tests, so a lint failure never masks a real one.
       - name: Lint
