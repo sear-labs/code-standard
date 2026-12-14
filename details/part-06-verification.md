@@ -104,6 +104,11 @@ Three rules follow from that list:
   model. And **read `pyproject.toml` rather than restating its list inside the test**: a restated
   list is a second copy that nothing compares, so the guard against drift drifts first.
 
+The operating system is part of the published path. A script that spawned `python3` never failed
+in CI, which ran it only on Linux, where `python3` exists. On the lab's Windows machines, which it
+was written for, it failed at the first line (found 2026-12-12). See *A fix covers every copy*,
+below.
+
 ---
 
 #### A claim about what something NEEDS cannot be checked by reading it
@@ -224,6 +229,32 @@ prints only "passed" hides all three, and each has hidden a real defect:
   guard covers what is drawn through it, not a chart another library rasterised, and a geometry
   check cannot see inside an image. Print the count of inputs actually read, and say what the check
   does not cover.
+
+#### A fix covers every copy
+
+On 2026-12-13 a cross-validation script that spawned `python3`, which a stock Windows install does
+not have, was fixed in one repository. The same call sat in a test fixture of that repository, and
+in a second repository that had copied the code; seven more places there did the same. A person
+asking found them a day later. No check did: the fix had addressed the line in the stack trace, not
+the pattern that put it there.
+
+> **Fix the pattern, not the line: every copy, in every repository the code reached.**
+
+Search for the cause, not the symptom: here every hardcoded `"python3"`, not the one call that
+failed. Fix the copies in the same change, or open an issue in each repository the change does not
+reach and name it in the pull request. Two repositories carrying the same code is the drift Part 0,
+*Why a pointer and not a drop-in copy*, describes, one level down.
+
+#### A check that passes only with a workaround has failed
+
+The same defect lived a day longer because the clean check that first hit it, on 2026-12-12, was
+made to pass: a `python3` alias went into the local test environment and the result was recorded
+as PASS. The alias existed on one machine, so the defect it covered was still there for everyone
+else. Two days later the same session did it again in another repository, that time saying so in
+the pull request, which is how the pattern was named.
+
+> **A check that passes only with a workaround has failed.** Record it as failing, say what the workaround was, and fix the cause before the change
+> merges.
 
 ---
 

@@ -651,6 +651,10 @@ Headings there that other text cites:
 
 > RULE: **`gh api repos/<owner>/<repo>/branches/<name>` is not an existence check.**
 
+> RULE: **Fix the pattern, not the line: every copy, in every repository the code reached.**
+
+> RULE: **A check that passes only with a workaround has failed.**
+
 ---
 
 ## Part 7 — Auditing an existing set of notebooks
@@ -664,9 +668,9 @@ Headings there that other text cites:
 
 ## Part 8 — Anti-patterns
 
-*Retired.* This Part restated other Parts as things not to do. Each anti-pattern now sits only with
-the rule it breaks: version control by filename in Part 2c, *Git: when, and when not*, and a shared
-document duplicated anywhere in Part 0, *Why a pointer and not a drop-in copy*.
+*Retired.* Each anti-pattern now sits with the rule it breaks: version control by filename in
+Part 2c, *Git: when, and when not*; duplication in Part 0, *Why a pointer and not
+a drop-in copy*.
 
 ---
 
@@ -674,10 +678,10 @@ document duplicated anywhere in Part 0, *Why a pointer and not a drop-in copy*.
 
 - Explain trade-offs rather than presenting one option as the only choice. The
   *why* matters more than the scaffolding.
-- Say when a convention here doesn't fit the actual work. These are defaults, not
-  laws — but say it, rather than quietly ignoring one.
-- **Verify by running.** Don't say code works — execute it, run the tests, show the
-  output. Part 6 exists because this is not optional.
+- Say when a convention doesn't fit the work. These are defaults, not laws; say so
+  rather than quietly ignoring one.
+- **Verify by running.** Don't say code works: execute it, run the tests, show the
+  output (Part 6).
 - Prefer the boring, standard tool over the clever one. Research and teaching code
   both outlive their author's memory of them.
 - Measure before planning a fix. An audit that reports counts is actionable; one
