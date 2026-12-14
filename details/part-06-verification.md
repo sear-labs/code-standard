@@ -234,11 +234,11 @@ prints only "passed" hides all three, and each has hidden a real defect:
 
 On 2026-12-13 a cross-validation script that spawned `python3`, which a stock Windows install does
 not have, was fixed in one repository. The same call sat in a test fixture of that repository, and
-in a second repository that had copied the code; seven more places there did the same. A person
-asking found them a day later. No check did: the fix had addressed the line in the stack trace, not
-the pattern that put it there.
+in eight places in a second repository that had copied the code. A person asking found them a day
+later. No check did: the fix had addressed the line in the stack trace, not the pattern that put
+it there.
 
-> **Fix the pattern, not the line: every copy, in every repository the code reached.**
+> **Fix the pattern, not the line, in every copy you can find.**
 
 Search for the cause, not the symptom: here every hardcoded `"python3"`, not the one call that
 failed. Fix the copies in the same change, or open an issue in each repository the change does not
@@ -253,8 +253,11 @@ as PASS. The alias existed on one machine, so the defect it covered was still th
 else. Two days later the same session did it again in another repository, that time saying so in
 the pull request, which is how the pattern was named.
 
-> **A check that passes only with a workaround has failed.** Record it as failing, say what the workaround was, and fix the cause before the change
-> merges.
+> **A check that passes only with a workaround has failed.** Record it as failing, say what the
+> workaround was, and fix the cause before the change merges.
+
+A workaround is anything the fresh clone does not carry: an alias, a local install, an edited
+environment.
 
 ---
 
