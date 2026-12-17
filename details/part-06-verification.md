@@ -91,7 +91,10 @@ Five defects, every one invisible to a passing suite:
 | an undeclared dependency | `from IPython.display import Image`, unused, surviving a notebook extraction — invisible on Colab, which ships IPython, and fatal anywhere else |
 
 **Before a badge ships, clone the repository from GitHub into a clean environment and execute every
-cell.** It is the only check that walks the path a reader walks.
+cell.** It is the only check that walks the path a reader walks. On a private repository the reader
+walks it only after granting Colab access to the organisation, a step that applies even to a
+notebook with no package and no data: see Part 4, *And the table has to be reachable from wherever
+the notebook runs*.
 
 Three rules follow from that list:
 
