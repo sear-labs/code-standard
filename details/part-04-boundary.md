@@ -102,6 +102,49 @@ goes stale, and a guard that watches it is a second thing to maintain.
 as `git clone` fails on one. The loading strategy is not what makes a notebook
 reachable — publishing is. Decide that first and separately.
 
+**While it stays private, Colab needs a grant, and the code it runs may need a token.**
+Measured 2026-12-17: a badge on a private repository in this organisation opened only after the
+reader did two things. In Colab, *File → Open notebook → GitHub*, they ticked *Include private
+repos*; then, on GitHub's authorisation page, they clicked **Grant** beside the organisation.
+Without the second step Colab reports a 404 on the correct path, which reads like a wrong path.
+Put both steps in the README beside the badge. The grant lets Colab fetch the notebook; it is not
+known to reach the code the notebook runs, so treat that code as having no access. Two shapes
+work, chosen by where the work is going rather than by whether it is private today:
+
+    self-contained notebook       no package, no data/; installs only public
+                                    packages; needs the grant and nothing else
+    package and data/, with an    the setup cell uses a token from Colab Secrets
+      optional token                when one exists, the public route when none does
+
+**A self-contained notebook suits an exploration that will not grow a package**, and is
+restructured if it does. **Work heading for publication starts in the shape it will publish in**,
+and the token bridges the private period: making the repository public removes the need for it
+and changes nothing in the notebook. The setup cell, for a secret named `GITHUB_TOKEN`:
+
+```python
+import subprocess
+try:
+    from google.colab import userdata
+    token = userdata.get("GITHUB_TOKEN")
+except Exception:  # not on Colab, or no such secret: take the public route
+    token = None
+if token:
+    subprocess.run(["git", "config", "--global",
+                    f"url.https://x-access-token:{token}@github.com/.insteadOf",
+                    "https://github.com/"], check=True)
+```
+
+`pip install git+https://…` and `git clone` both run through git, so both pick up the rewrite.
+The resolver's last candidate, the published raw URL, sends the token as an
+`Authorization: Bearer` header while the repository is private. Measured 2026-12-17 against a
+private repository in this organisation: with the rewrite a clone succeeded and printed no token,
+and a wrong token failed without printing it either; a raw URL and the contents API each returned
+404 without the header and 200 with it.
+
+**The token is the reader's own: read-only, for that one repository, kept in Colab Secrets.** It
+never goes in the notebook, its outputs or the repository. A fine-grained token with *Contents:
+read* fits, and the organisation may have to approve fine-grained tokens before one works.
+
 ### The shape: two folders, three roles
 
 ```
