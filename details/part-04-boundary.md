@@ -102,14 +102,18 @@ goes stale, and a guard that watches it is a second thing to maintain.
 as `git clone` fails on one. The loading strategy is not what makes a notebook
 reachable — publishing is. Decide that first and separately.
 
-**While it stays private, Colab needs a grant, and the code it runs may need a token.**
-Measured 2026-12-17: a badge on a private repository in this organisation opened only after the
-reader did two things. In Colab, *File → Open notebook → GitHub*, they ticked *Include private
-repos*; then, on GitHub's authorisation page, they clicked **Grant** beside the organisation.
-Without the second step Colab reports a 404 on the correct path, which reads like a wrong path.
-Put both steps in the README beside the badge. The grant lets Colab fetch the notebook; it is not
-known to reach the code the notebook runs, so treat that code as having no access. Two shapes
-work, chosen by where the work is going rather than by whether it is private today:
+**For a reader without access, nothing does. For lab members while it stays private, Colab
+needs a grant, and the code it runs may need a token.** Measured 2026-12-17: a badge on a private
+repository in this organisation opened only after the reader did two things. In Colab, *File →
+Open notebook → GitHub*, they ticked *Include private repos*; then, on GitHub's authorisation page,
+they clicked **Grant** beside the organisation. A member who is not an owner sees **Request**
+instead, and an owner approves it once for everyone. If Colab was authorised earlier, that page
+does not come back: grant or request the organisation at GitHub *Settings → Applications →
+Authorized OAuth Apps → Google Colab*. Without the grant Colab reports a 404 on the correct path,
+which reads like a wrong path. Put these steps in the README beside the badge. The grant lets
+Colab fetch the notebook; it is not known to reach the code the notebook runs, so treat that code
+as having no access. Two shapes work, chosen by where the work is going rather than by whether it
+is private today:
 
     self-contained notebook       no package, no data/; installs only public
                                     packages; needs the grant and nothing else
@@ -119,31 +123,45 @@ work, chosen by where the work is going rather than by whether it is private tod
 **A self-contained notebook suits an exploration that will not grow a package**, and is
 restructured if it does. **Work heading for publication starts in the shape it will publish in**,
 and the token bridges the private period: making the repository public removes the need for it
-and changes nothing in the notebook. The setup cell, for a secret named `GITHUB_TOKEN`:
+and changes nothing in the notebook. The setup cell, for a secret named `GITHUB_TOKEN` (not yet
+run on Colab; the git and HTTP behaviour under it was measured locally):
 
 ```python
-import subprocess
+import os
+token, why = None, "the secret is empty"
 try:
     from google.colab import userdata
     token = userdata.get("GITHUB_TOKEN")
-except Exception:  # not on Colab, or no such secret: take the public route
-    token = None
+except Exception as e:  # not on Colab, no such secret, or this notebook not given access to it
+    why = type(e).__name__
 if token:
-    subprocess.run(["git", "config", "--global",
-                    f"url.https://x-access-token:{token}@github.com/.insteadOf",
-                    "https://github.com/"], check=True)
+    os.environ["GITHUB_TOKEN"] = token     # the data resolver reads this
+    os.environ["GIT_CONFIG_COUNT"] = "1"   # git, and pip through git, rewrite github.com URLs
+    os.environ["GIT_CONFIG_KEY_0"] = f"url.https://x-access-token:{token}@github.com/.insteadOf"
+    os.environ["GIT_CONFIG_VALUE_0"] = "https://github.com/"
+print("GitHub token:", "found" if token else f"none ({why}); using the public route")
 ```
 
-`pip install git+https://…` and `git clone` both run through git, so both pick up the rewrite.
-The resolver's last candidate, the published raw URL, sends the token as an
-`Authorization: Bearer` header while the repository is private. Measured 2026-12-17 against a
-private repository in this organisation: with the rewrite a clone succeeded and printed no token,
-and a wrong token failed without printing it either; a raw URL and the contents API each returned
-404 without the header and 200 with it.
+The token goes into environment variables, not a command line or a file. A failed `subprocess`
+call prints its whole command, token included, into the cell's output. `!pip install
+git+https://…` and `!git clone` inherit the variables and run through git, so both pick up the
+rewrite. **The resolver reads `GITHUB_TOKEN` and sends it, as an `Authorization: Bearer` header,
+only to `api.github.com`**: the contents endpoint at the tagged ref, with `Accept:
+application/vnd.github.raw`, which GitHub documents for fine-grained tokens. It does not carry
+the header across a redirect to another host. Measured 2026-12-17 against a private repository
+in this organisation: with the rewrite a clone succeeded and printed no token, and a wrong token
+failed without printing it either; the contents API returned 404 without the header and 200 with
+it. A wrong token did not stop a public repository from cloning.
 
-**The token is the reader's own: read-only, for that one repository, kept in Colab Secrets.** It
-never goes in the notebook, its outputs or the repository. A fine-grained token with *Contents:
-read* fits, and the organisation may have to approve fine-grained tokens before one works.
+**After this cell, `git remote -v`, `git remote get-url` and `git config --list` print the token**
+(measured for `git remote -v`). Do not run them, or print the environment, in a notebook whose
+outputs are kept.
+
+**The token is the reader's own: read-only, kept in Colab Secrets.** It never goes in the notebook,
+its outputs or the repository. A fine-grained token with *Contents: read* fits. Its *Resource
+owner* must be the organisation, not the reader, or the repository is not offered; the
+organisation may have to approve fine-grained tokens before one works. The rewrite applies to every
+github.com URL, so a second private dependency needs a token that covers it too.
 
 ### The shape: two folders, three roles
 
