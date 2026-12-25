@@ -116,6 +116,57 @@ The grant lets Colab fetch the notebook. It is not known to reach the code the n
 treat that code as having no access: while the repository is private, a notebook that installs only
 public packages and fetches no data from the repository needs the grant and nothing else.
 
+Two shapes work while it is private, chosen by where the work is going rather than by whether it
+is private today:
+
+    self-contained notebook       no package, no data/; installs only public
+                                    packages; needs the grant and nothing else
+    package and data/, with an    the setup cell uses a token from Colab Secrets
+      optional token                when one exists, the public route when none does
+
+**A self-contained notebook suits an exploration that will not grow a package**, and is
+restructured if it does. **Work heading for publication starts in the shape it will publish in**,
+and the token bridges the private period: making the repository public removes the need for it
+and changes nothing in the notebook. The setup cell, for a secret named `GITHUB_TOKEN` (not yet
+run on Colab; the git and HTTP behaviour under it was measured locally):
+
+```python
+import os
+token, why = None, "the secret is empty"
+try:
+    from google.colab import userdata
+    token = userdata.get("GITHUB_TOKEN")
+except Exception as e:  # not on Colab, no such secret, or this notebook not given access to it
+    why = type(e).__name__
+if token:
+    os.environ["GITHUB_TOKEN"] = token     # the data resolver reads this
+    os.environ["GIT_CONFIG_COUNT"] = "1"   # git, and pip through git, rewrite github.com URLs
+    os.environ["GIT_CONFIG_KEY_0"] = f"url.https://x-access-token:{token}@github.com/.insteadOf"
+    os.environ["GIT_CONFIG_VALUE_0"] = "https://github.com/"
+print("GitHub token:", "found" if token else f"none ({why}); using the public route")
+```
+
+The token goes into environment variables, not a command line or a file. A failed `subprocess`
+call prints its whole command, token included, into the cell's output. `!pip install
+git+https://…` and `!git clone` inherit the variables and run through git, so both pick up the
+rewrite. **The resolver reads `GITHUB_TOKEN` and sends it, as an `Authorization: Bearer` header,
+only to `api.github.com`**: the contents endpoint at the tagged ref, with `Accept:
+application/vnd.github.raw`, which GitHub documents for fine-grained tokens. It does not carry
+the header across a redirect to another host. Measured 2026-12-17 against a private repository
+in this organisation: with the rewrite a clone succeeded and printed no token, and a wrong token
+failed without printing it either; the contents API returned 404 without the header and 200 with
+it. A wrong token did not stop a public repository from cloning.
+
+**After this cell, `git remote -v`, `git remote get-url` and `git config --list` print the token**
+(measured for `git remote -v`). Do not run them, or print the environment, in a notebook whose
+outputs are kept.
+
+**The token is the reader's own: read-only, kept in Colab Secrets.** It never goes in the notebook,
+its outputs or the repository. A fine-grained token with *Contents: read* fits. Its *Resource
+owner* must be the organisation, not the reader, or the repository is not offered; the
+organisation may have to approve fine-grained tokens before one works. The rewrite applies to every
+github.com URL, so a second private dependency needs a token that covers it too.
+
 ### The shape: two folders, three roles
 
 ```
