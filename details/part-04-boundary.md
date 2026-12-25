@@ -102,6 +102,20 @@ goes stale, and a guard that watches it is a second thing to maintain.
 as `git clone` fails on one. The loading strategy is not what makes a notebook
 reachable — publishing is. Decide that first and separately.
 
+**For a reader without access, nothing does. For lab members while it stays private, Colab
+needs a grant.** Measured 2026-12-17: a badge on a private repository in this organisation opened
+only after the reader did two things. In Colab, *File → Open notebook → GitHub*, they ticked
+*Include private repos*; then, on GitHub's authorisation page, they clicked **Grant** beside the
+organisation. A member who is not an owner sees **Request** instead, and an owner approves it once
+for everyone. If Colab was authorised earlier, that page does not come back: grant or request the
+organisation at GitHub *Settings → Applications → Authorized OAuth Apps → Google Colab*. Without
+the grant Colab reports a 404 on the correct path, which reads like a wrong path. Put these steps
+in the README beside the badge.
+
+The grant lets Colab fetch the notebook. It is not known to reach the code the notebook runs, so
+treat that code as having no access: while the repository is private, a notebook that installs only
+public packages and fetches no data from the repository needs the grant and nothing else.
+
 ### The shape: two folders, three roles
 
 ```
